@@ -151,7 +151,7 @@
         "gme_pun_storico__mart_pun_annuale"
       ],
       "last_run": {
-        "at": "2026-12-02T00:58:20.859593+00:00",
+        "at": "2026-12-19T21:13:25.517353+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -233,7 +233,7 @@
         "irena_costi_tecnologia__mart_costi_tecnologia"
       ],
       "last_run": {
-        "at": "2026-12-02T00:58:24.175084+00:00",
+        "at": "2026-12-19T21:13:28.492503+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -280,7 +280,7 @@
         "irena_lcoe__mart_lcoe_tecnologia"
       ],
       "last_run": {
-        "at": "2026-12-02T00:58:26.652582+00:00",
+        "at": "2026-12-19T21:13:30.744327+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -370,7 +370,7 @@
         "terna_bilancio_elettrico__mart_confronto_ue"
       ],
       "last_run": {
-        "at": "2026-12-02T00:58:32.088412+00:00",
+        "at": "2026-12-19T21:13:37.122570+00:00",
         "year": 2023,
         "status": "SUCCESS"
       }
@@ -450,13 +450,18 @@
           "name": "potenza_mw",
           "type": "DOUBLE",
           "role": "metric"
+        },
+        {
+          "name": "occorrenza",
+          "type": "BIGINT",
+          "role": "metric"
         }
       ],
       "mart_refs": [
         "terna_capacita_rinnovabile__mart_regioni_fonti_nette"
       ],
       "last_run": {
-        "at": "2026-12-02T00:59:24.745532+00:00",
+        "at": "2026-12-19T21:14:35.530073+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -529,8 +534,8 @@
         "terna_copertura_domanda__mart_copertura_fonte_regione"
       ],
       "last_run": {
-        "at": "2026-12-02T00:59:58.139128+00:00",
-        "year": 2023,
+        "at": "2026-12-19T21:15:13.406404+00:00",
+        "year": 2024,
         "status": "SUCCESS"
       }
     },
@@ -611,13 +616,18 @@
           "name": "produzione_gwh",
           "type": "DOUBLE",
           "role": "metric"
+        },
+        {
+          "name": "occorrenza",
+          "type": "BIGINT",
+          "role": "metric"
         }
       ],
       "mart_refs": [
         "terna_elettricita_per_fonte__mart_mix_regioni"
       ],
       "last_run": {
-        "at": "2026-12-02T01:01:03.272794+00:00",
+        "at": "2026-12-19T21:16:14.196155+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -699,7 +709,7 @@
         "terna_elettricita_per_settore__mart_consumi_settore_provincia"
       ],
       "last_run": {
-        "at": "2026-12-02T01:03:45.334382+00:00",
+        "at": "2026-12-19T21:18:56.111081+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -782,8 +792,8 @@
         "terna_emissioni_co2__mart_emissioni_regione"
       ],
       "last_run": {
-        "at": "2026-12-02T01:04:33.098550+00:00",
-        "year": 2024,
+        "at": "2026-12-19T21:19:47.233498+00:00",
+        "year": 2023,
         "status": "SUCCESS"
       }
     },
@@ -839,6 +849,11 @@
           "name": "passo_ore",
           "type": "DOUBLE",
           "role": "metric"
+        },
+        {
+          "name": "occorrenza",
+          "type": "BIGINT",
+          "role": "metric"
         }
       ],
       "mart_refs": [
@@ -847,7 +862,7 @@
         "terna_generation_oraria__mart_profilo_orario"
       ],
       "last_run": {
-        "at": "2026-12-02T01:05:09.051988+00:00",
+        "at": "2026-12-19T21:21:00.192542+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -928,13 +943,18 @@
           "name": "produzione_gwh",
           "type": "DOUBLE",
           "role": "metric"
+        },
+        {
+          "name": "occorrenza",
+          "type": "BIGINT",
+          "role": "metric"
         }
       ],
       "mart_refs": [
         "terna_hydro_power__mart_idro_tipo_impianto"
       ],
       "last_run": {
-        "at": "2026-12-02T01:06:14.877862+00:00",
+        "at": "2026-12-19T21:22:08.290077+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -1001,6 +1021,11 @@
           "name": "passo_ore",
           "type": "DOUBLE",
           "role": "metric"
+        },
+        {
+          "name": "occorrenza",
+          "type": "BIGINT",
+          "role": "metric"
         }
       ],
       "mart_refs": [
@@ -1011,7 +1036,7 @@
         "terna_load_oraria__mart_ore_alta_domanda"
       ],
       "last_run": {
-        "at": "2026-12-02T01:10:23.103964+00:00",
+        "at": "2026-12-19T21:27:26.191696+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -1034,7 +1059,7 @@
         "end": 2024
       },
       "partitions": {
-        "2024": 1699
+        "2024": 1696
       },
       "columns": [
         {
@@ -1107,7 +1132,7 @@
         "terna_storage_accumuli__mart_storage_configurazione"
       ],
       "last_run": {
-        "at": "2026-12-02T01:11:07.794123+00:00",
+        "at": "2026-12-19T21:28:02.107150+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
