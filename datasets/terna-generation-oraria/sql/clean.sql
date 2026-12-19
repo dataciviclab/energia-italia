@@ -42,6 +42,9 @@ select
     b.anno,
     b.fonte,
     b.generazione_gw,
-    round(p.passo_secondi / 3600.0, 4) as passo_ore
+    round(p.passo_secondi / 3600.0, 4) as passo_ore,
+    -- Ora locale ripetuta al cambio dell'ora legale: `occorrenza` distingue
+    -- le due righe della fonte senza rimuoverle né riordinarle semanticamente.
+    ROW_NUMBER() OVER (PARTITION BY b.data_ora, b.fonte) as occorrenza
 from base b
 join passo p using (anno, fonte)

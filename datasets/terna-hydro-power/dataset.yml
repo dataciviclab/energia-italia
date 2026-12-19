@@ -32,9 +32,10 @@ clean:
     mode: latest
     header: true
     sheet_name: "Export"
-  required_columns: [anno, tipo_produzione, regione, provincia, tipo_impianto, produzione_gwh]
+  required_columns: [anno, tipo_produzione, regione, provincia, tipo_impianto, produzione_gwh, occorrenza]
   validate:
-    not_null: [anno, tipo_produzione, tipo_impianto]
+    not_null: [anno, tipo_produzione, tipo_impianto, occorrenza]
+    primary_key: [anno, tipo_produzione, regione, provincia, tipo_impianto, occorrenza]
     min_rows: 300
 
 mart:

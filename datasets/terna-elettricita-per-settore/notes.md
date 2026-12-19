@@ -18,3 +18,8 @@
 - Si incrocia perfettamente con ElectricityBySource (produzione) per calcolare autoconsumo province
 - Incrociabile con ISPRA emissioni GHG per impronta carbonica per settore
 - Incrociabile con ISTAT popolazione per consumo pro-capite per provincia
+
+## Chiave clean
+
+- 10.698 righe clean (2000–2024). Il clean aggrega con `SUM GROUP BY anno, regione, provincia, settore`.
+- Chiave naturale: `[anno, regione, provincia, settore]`, verificata unica (0 duplicati, 0 NULL).

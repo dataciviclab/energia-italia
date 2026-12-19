@@ -61,9 +61,10 @@ clean:
       col4: "previsione_dec:VARCHAR"
       col5: "zona:VARCHAR"
       col6: "scarto:VARCHAR"
-  required_columns: [data_ora, anno, tipo_carico, zona, carico_mw, previsione_mw, passo_ore]
+  required_columns: [data_ora, anno, tipo_carico, zona, carico_mw, previsione_mw, passo_ore, occorrenza]
   validate:
-    not_null: [data_ora, tipo_carico, zona, carico_mw, passo_ore]
+    not_null: [data_ora, tipo_carico, zona, carico_mw, passo_ore, occorrenza]
+    primary_key: [data_ora, tipo_carico, zona, occorrenza]
     # 2019-2020 hanno solo TotalLoad (~245k righe); 2021+ hanno anche
     # MarketLoad (~562k). La soglia deve coprire l'anno piu' magro.
     min_rows: 200000

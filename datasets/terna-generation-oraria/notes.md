@@ -87,3 +87,8 @@ unisce gli anni senza modo di distinguerli.
 `ActualGeneration` misura il lato rete e **separa `Self-consumption`** (33 TWh
 nel 2024); il dataset annuale `per-fonte` la include diversamente. Confrontare
 i due richiede questa consapevolezza.
+
+## Chiave e occorrenza
+
+- 525.840 righe clean (2019–2025). La fonte ripete 36 timestamp per la stessa `fonte` (tutti doppi, 72 righe in più; 14 gruppi con valori identici, 22 con valori diversi), al cambio dell'ora legale.
+- `occorrenza` = `ROW_NUMBER()` su `[data_ora, fonte]`: identificativo tecnico di riga, non un ranking. PK `[data_ora, fonte, occorrenza]`, righe preservate.

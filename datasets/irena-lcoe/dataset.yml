@@ -6,6 +6,7 @@ dataset:
   source_id: "irena"
   tags: [energia, costi, lcoe, rinnovabili, confronti-internazionali]
   category: energia
+  description: "LCOE globale pesato per tecnologia rinnovabile (IRENA 2024), serie annuale 2010-2024 in USD/kWh."
   years: [2024]
   time_coverage:
     start_year: 2010
@@ -39,6 +40,7 @@ clean:
   validate:
     min_rows: 90
     not_null: [tecnologia, anno]
+    primary_key: [tecnologia, anno]
     transition:
       # l'unpivot cambia numero e nomi delle colonne per costruzione
       warn_removed_columns: false

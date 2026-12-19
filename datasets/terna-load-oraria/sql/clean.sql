@@ -45,6 +45,9 @@ select
     b.zona,
     b.carico_mw,
     b.previsione_mw,
-    round(p.passo_secondi / 3600.0, 4) as passo_ore
+    round(p.passo_secondi / 3600.0, 4) as passo_ore,
+    -- Ora locale ripetuta al cambio dell'ora legale: `occorrenza` distingue
+    -- le due righe della fonte senza rimuoverle né riordinarle semanticamente.
+    ROW_NUMBER() OVER (PARTITION BY b.data_ora, b.tipo_carico, b.zona) as occorrenza
 from base b
 join passo p using (anno, tipo_carico, zona)

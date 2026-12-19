@@ -54,6 +54,7 @@ clean:
       potenza_mw: {min: 0}
       capacita_mwh: {min: 0}
       n_installazioni: {min: 0}
+    primary_key: [anno, mese, zona_mercato, regione, provincia, classe_potenza, tipo_configurazione, fonte, livello_tensione]
     min_rows: 500
     transition:
       warn_removed_columns: false

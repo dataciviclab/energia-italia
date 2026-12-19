@@ -43,3 +43,8 @@ variazione, `capex_per_mw_2024_usd`, `mwh_per_mw_anno` (CF × 8760).
 Incrociato con `mart_lcoe_tecnologia` (serie annuale) e con
 `mart_capacity_factor` del compose `energia-incroci` (CF reali italiani) per
 leggere il divario tra benchmark globale e parco italiano.
+
+## Chiave clean
+
+- 7 righe (7 tecnologie), nessun NULL.
+- Chiave naturale: `[tecnologia]`, verificata unica (0 duplicati).

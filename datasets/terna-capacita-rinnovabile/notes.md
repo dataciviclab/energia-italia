@@ -20,3 +20,9 @@ abbassato da 1000 a 800 come floor anti-troncatura.
   2008=432, 2010=3.470 coerenti). Valori rotti nel file Terna, non nel pipeline.
   Valori fedeli alla fonte in clean; il compose `energia-incroci` li marca con
   `cf_sospetto`.
+
+## Chiave e occorrenza
+
+- 25.087 righe clean (2000–2024). La fonte ripete 435 combinazioni `[anno, tipo_capacita, regione, provincia, fonti]` (327 doppie, 108 triple; 136 con `potenza_mw` identica, 299 con due valori distinti).
+- `occorrenza` = `ROW_NUMBER()` su quelle dimensioni: identificativo tecnico di riga, non un ranking. PK `[anno, tipo_capacita, regione, provincia, fonti, occorrenza]`, righe preservate.
+- `potenza_mw` è `NULL` per combinazioni senza capacità dichiarata (non zero implicito).

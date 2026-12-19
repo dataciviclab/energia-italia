@@ -6,6 +6,7 @@ dataset:
   source_id: "irena"
   tags: [energia, costi, capex, capacity-factor, rinnovabili, confronti-internazionali]
   category: energia
+  description: "Costi di generazione rinnovabile (IRENA 2024): capex, capacity factor e LCOE per tecnologia, confronto 2010 vs 2024 (CF 2010 vs 2023)."
   years: [2024]
   time_coverage:
     start_year: 2010
@@ -37,6 +38,7 @@ clean:
   required_columns: [tecnologia, capex_2024_usd_kw, cf_2023_pct, lcoe_2024_usd_kwh]
   validate:
     min_rows: 7
+    primary_key: [tecnologia]
     not_null:
       - tecnologia
       - capex_2010_usd_kw

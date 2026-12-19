@@ -47,3 +47,8 @@ Il 2025 è **escluso** dagli `years` (vedi sopra): il file non è cumulato.
 
 - `mart_storage_regione_fonte`: anno × regione × fonte (MW, MWh, installazioni)
 - `mart_storage_configurazione`: anno × tipo configurazione (nazionale)
+
+## Chiave clean
+
+- 1.700 righe clean (2024), nessun NULL in alcuna colonna.
+- Chiave naturale: `[anno, mese, zona_mercato, regione, provincia, classe_potenza, tipo_configurazione, fonte, livello_tensione]`, verificata unica (0 duplicati).
