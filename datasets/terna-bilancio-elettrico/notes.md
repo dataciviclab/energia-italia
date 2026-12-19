@@ -18,3 +18,8 @@ a metà): mancavano tutti i paesi da L a Z e `mart_confronto_ue` usciva a 9/15 p
 - **Formato**: XLSX, foglio `Export`, footer "Applied filters" da skippare in clean
 - **Granularità**: annuale, per nazione (~209 paesi)
 - **Nota**: è un dataset di confronto internazionale, non il bilancio italiano
+
+## Chiave clean
+
+- 418 righe clean (2022–2023, 209 nazioni per anno); 0 duplicati su `[anno, nazione]`, 0 NULL sulla chiave.
+- Colonne misura nullable nella fonte: 74 righe senza produzione/richiesta/consumi, 51 senza emissioni e termoelettrico.

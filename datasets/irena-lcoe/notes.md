@@ -58,3 +58,8 @@ rank di costo per anno.
 Il foglio **`Table S.1`** dello stesso file contiene anche capex (USD/kW) e
 capacity factor per tecnologia (2010 vs 2024): potrebbe diventare un secondo
 dataset (`irena-costi-tecnologia`) per completare il quadro ROI.
+
+## Chiave clean
+
+- 104 righe (7 tecnologie × 15 anni, Geothermal 2011 assente nella fonte), nessun NULL.
+- Chiave naturale: `[tecnologia, anno]`, verificata unica (0 duplicati).

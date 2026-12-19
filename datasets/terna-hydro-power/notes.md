@@ -37,3 +37,8 @@ dataset aggiunge quindi la distinzione Lorda/Netta che per-fonte non ha.
 Il **tipo di impianto** (bacino/fluente/serbatoio) è la dimensione di
 flessibilità: serbatoio e bacino sono accumuli naturali, il fluente no.
 Alimenta l'analisi di flessibilità insieme al dataset storage.
+
+## Chiave e occorrenza
+
+- 9.830 righe clean (2000–2024). La fonte ripete 88 combinazioni `[anno, tipo_produzione, regione, provincia, tipo_impianto]` (72 doppie, 16 triple) con valori di `produzione_gwh` distinti.
+- `occorrenza` = `ROW_NUMBER()` su quelle dimensioni: identificativo tecnico di riga, non un ranking. PK `[anno, tipo_produzione, regione, provincia, tipo_impianto, occorrenza]`, tutte le righe preservate.

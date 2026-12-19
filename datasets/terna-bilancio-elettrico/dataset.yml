@@ -6,6 +6,7 @@ dataset:
   source_id: "terna_opendata"
   tags: [energia, elettricità, bilancio, emissioni, confronti-internazionali]
   category: energia
+  description: "Bilancio elettrico internazionale per nazione e anno (Terna ElectricityBalance): produzione netta, importazioni, richiesta ed emissioni CO2; 2022-2023."
   years: [2022, 2023]
   time_coverage:
     start_year: 2022
@@ -37,6 +38,7 @@ clean:
   validate:
     min_rows: 10
     not_null: [anno, nazione]
+    primary_key: [anno, nazione]
 
 mart:
   tables:

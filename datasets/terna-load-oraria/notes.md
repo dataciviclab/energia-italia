@@ -111,3 +111,8 @@ lettura → `ValueError: Unsupported clean.read options ... ['inject_column']`.
 Fix: `toolkit/clean/validate.py` filtra `read_params_used` alle sole chiavi di
 lettura (`ALLOWED_READ_CSV_KEYS`) — branch `fix/validate-read-params-filter`.
 Sblocca qualsiasi dataset multi-source con `inject_column`.
+
+## Chiave e occorrenza
+
+- 3.295.910 righe clean (2019–2025). La fonte ripete 348 timestamp per la stessa combinazione `tipo_carico × zona` (tutti doppi, 348 righe in più), al cambio dell'ora legale: `carico_mw` diverso in tutti i 348 gruppi, `previsione_mw` diversa in 345 e identica in 3.
+- `occorrenza` = `ROW_NUMBER()` su `[data_ora, tipo_carico, zona]`: identificativo tecnico di riga, non un ranking. PK `[data_ora, tipo_carico, zona, occorrenza]`, righe preservate.

@@ -6,6 +6,7 @@ dataset:
   source_id: "gme"
   tags: [energia, elettricità, prezzi, pun, psv, mercato]
   category: energia
+  description: "Prezzi storici mensili del mercato energetico (Portale Offerte): PUN, PSV, PE e altre componenti di prezzo; 2020-2026."
   years: [2026]
   time_coverage:
     start_year: 2020
@@ -30,10 +31,11 @@ clean:
     encoding: cp1252
     header: true
     decimal: ","
-  required_columns: [anno_mese, pun_eur_kwh, psv_eur_smc]
+  required_columns: [anno, mese, anno_mese, pun_eur_kwh, psv_eur_smc]
   validate:
     min_rows: 50
     not_null: [anno_mese, pun_eur_kwh]
+    primary_key: [anno, mese]
 
 mart:
   tables:

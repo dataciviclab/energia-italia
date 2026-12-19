@@ -2,7 +2,7 @@
   "schema_version": 2,
   "repo": "energia-italia",
   "source_repo": "dataciviclab/energia-italia",
-  "updated_at": "2026-12-02",
+  "updated_at": "2026-12-19",
   "gcs": {
     "clean": "year",
     "prefix": "energia_italia/"
@@ -79,6 +79,7 @@
     {
       "slug": "gme_pun_storico",
       "name": "Gme Pun Storico",
+      "description": "Prezzi storici mensili del mercato energetico (Portale Offerte): PUN, PSV, PE e altre componenti di prezzo; 2020-2026.",
       "source_id": "gme",
       "tags": [
         "energia",
@@ -158,6 +159,7 @@
     {
       "slug": "irena_costi_tecnologia",
       "name": "Irena Costi Tecnologia",
+      "description": "Costi di generazione rinnovabile (IRENA 2024): capex, capacity factor e LCOE per tecnologia, confronto 2010 vs 2024 (CF 2010 vs 2023).",
       "source_id": "irena",
       "tags": [
         "energia",
@@ -239,6 +241,7 @@
     {
       "slug": "irena_lcoe",
       "name": "Irena Lcoe",
+      "description": "LCOE globale pesato per tecnologia rinnovabile (IRENA 2024), serie annuale 2010-2024 in USD/kWh.",
       "source_id": "irena",
       "tags": [
         "energia",
@@ -285,6 +288,7 @@
     {
       "slug": "terna_bilancio_elettrico",
       "name": "Terna Bilancio Elettrico",
+      "description": "Bilancio elettrico internazionale per nazione e anno (Terna ElectricityBalance): produzione netta, importazioni, richiesta ed emissioni CO2; 2022-2023.",
       "source_id": "terna_opendata",
       "tags": [
         "energia",
@@ -374,6 +378,7 @@
     {
       "slug": "terna_capacita_rinnovabile",
       "name": "Terna Capacita Rinnovabile",
+      "description": "Capacità rinnovabile installata (lorda e netta) per regione, provincia e fonte a fine anno, 2000-2024 (Terna).",
       "source_id": "terna_opendata",
       "tags": [
         "energia",
@@ -459,6 +464,7 @@
     {
       "slug": "terna_copertura_domanda",
       "name": "Terna Copertura Domanda",
+      "description": "Copertura della domanda elettrica per fonte e regione (Terna ConsumptionBySource), 2005-2024.",
       "source_id": "terna_opendata",
       "tags": [
         "energia",
@@ -531,6 +537,7 @@
     {
       "slug": "terna_elettricita_per_fonte",
       "name": "Terna Elettricita Per Fonte",
+      "description": "Produzione elettrica lorda e netta per fonte, regione e provincia (Terna ElectricityBySource), 2000-2024.",
       "source_id": "terna_opendata",
       "tags": [
         "energia",
@@ -618,6 +625,7 @@
     {
       "slug": "terna_elettricita_per_settore",
       "name": "Terna Elettricita Per Settore",
+      "description": "Consumi elettrici per settore economico (domestico, industria, servizi, agricoltura), regione e provincia (Terna ElectricalEnergy), 2000-2024.",
       "source_id": "terna_opendata",
       "tags": [
         "energia",
@@ -699,6 +707,7 @@
     {
       "slug": "terna_emissioni_co2",
       "name": "Terna Emissioni Co2",
+      "description": "Emissioni CO2 della produzione termoelettrica per combustibile e regione (Terna GrossVsCO2Emissions), 2000-2024.",
       "source_id": "terna_opendata",
       "tags": [
         "energia",

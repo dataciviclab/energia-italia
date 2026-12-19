@@ -10,6 +10,7 @@ dataset:
     end_year: 2024
   tags: [energia, elettricità, fonti-rinnovabili]
   category: energia
+  description: "Capacità rinnovabile installata (lorda e netta) per regione, provincia e fonte a fine anno, 2000-2024 (Terna)."
 
 raw:
   sources:
@@ -22,14 +23,15 @@ raw:
 
 clean:
   sql: "sql/clean.sql"
-  required_columns: [anno, tipo_capacita, regione, provincia, fonti]
+  required_columns: [anno, tipo_capacita, regione, provincia, fonti, potenza_mw, occorrenza]
   read:
     source: "auto"
     mode: "latest"
     header: true
     sheet_name: "Export"
   validate:
-    not_null: [anno]
+    not_null: [anno, occorrenza]
+    primary_key: [anno, tipo_capacita, regione, provincia, fonti, occorrenza]
     # Il parco rinnovabile era piu' piccolo 2000-2005 (~830 righe):
     # floor 800 copre tutti gli anni e resta sopra troncature tipo pageSize=100.
     min_rows: 800

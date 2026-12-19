@@ -44,9 +44,10 @@ clean:
       col2: "parte_decimale:VARCHAR"
       col3: "fonte:VARCHAR"
       col4: "scarto:VARCHAR"
-  required_columns: [data_ora, anno, fonte, generazione_gw, passo_ore]
+  required_columns: [data_ora, anno, fonte, generazione_gw, passo_ore, occorrenza]
   validate:
-    not_null: [data_ora, anno, fonte, generazione_gw, passo_ore]
+    not_null: [data_ora, anno, fonte, generazione_gw, passo_ore, occorrenza]
+    primary_key: [data_ora, fonte, occorrenza]
     min_rows: 50000
 
 mart:
