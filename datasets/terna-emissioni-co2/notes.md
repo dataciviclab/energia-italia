@@ -15,7 +15,7 @@ Terna Download Center, dataset `GrossVsCO2Emissions` (XLSX, foglio `Export`):
 ## Qualità e caveat
 
 - ⚠️ **Casing del gas cambiato dalla fonte dal 2021**: `Gas naturale` nel 2000–2020 (391 righe), `Gas Naturale` nel 2021–2024 (80 righe). Il clean non unifica il casing: aggregazioni per combustibile sull'intera serie vanno normalizzate a valle (es. `lower(combustibile)`) per non spezzare la serie.
-- **Misure nullable nella fonte**: `produzione` 83 NULL, `emissioni_mt` 153 NULL. Restano `NULL`, non zero.
+- **Misure nullable nella fonte**: `produzione` 83 NULL, `emissioni_mt` 136 NULL. Restano `NULL`, non zero.
 - Unità: `emissioni_mt` in milioni di tonnellate (Mt); `produzione` in GWh (usata dai mart per l'intensità in g/kWh).
 - Il clean filtra le righe senza `Anno` numerico (footer) e senza `Combustibile`.
 

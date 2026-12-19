@@ -14,7 +14,7 @@ Terna Download Center, dataset `ConsumptionBySource` (XLSX, foglio `Export`):
 
 ## Qualità e caveat
 
-- **`copertura_gwh` nullable**: 80 righe con valore `NULL` (dato assente/oscurabile nella fonte, non zero). Le altre colonne non hanno NULL.
+- **`copertura_gwh` nullable**: 40 righe con valore `NULL` (dato assente/oscurabile nella fonte, non zero). Le altre colonne non hanno NULL.
 - Valori in **GWh**; `fonte` e `regione` sono etichette della fonte.
 - Il clean espone solo le colonne della fonte, senza aggregazioni.
 

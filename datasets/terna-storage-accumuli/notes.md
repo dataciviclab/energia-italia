@@ -50,5 +50,5 @@ Il 2025 è **escluso** dagli `years` (vedi sopra): il file non è cumulato.
 
 ## Chiave clean
 
-- 1.700 righe clean (2024), nessun NULL in alcuna colonna.
+- 1.699 righe clean (2024), nessun NULL in alcuna colonna.
 - Chiave naturale: `[anno, mese, zona_mercato, regione, provincia, classe_potenza, tipo_configurazione, fonte, livello_tensione]`, verificata unica (0 duplicati).

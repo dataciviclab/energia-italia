@@ -114,5 +114,5 @@ Sblocca qualsiasi dataset multi-source con `inject_column`.
 
 ## Chiave e occorrenza
 
-- 3.295.910 righe clean (2019–2025). La fonte ripete 348 timestamp per la stessa combinazione `tipo_carico × zona` (tutti doppi, 696 righe in più), con `carico_mw`/`previsione_mw` diversi, al cambio dell'ora legale.
+- 3.295.910 righe clean (2019–2025). La fonte ripete 348 timestamp per la stessa combinazione `tipo_carico × zona` (tutti doppi, 348 righe in più), al cambio dell'ora legale: `carico_mw` diverso in tutti i 348 gruppi, `previsione_mw` diversa in 345 e identica in 3.
 - `occorrenza` = `ROW_NUMBER()` su `[data_ora, tipo_carico, zona]`: identificativo tecnico di riga, non un ranking. PK `[data_ora, tipo_carico, zona, occorrenza]`, righe preservate.
