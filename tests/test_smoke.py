@@ -34,6 +34,21 @@ MART_CONTRACTS = {
             "min_rows": 10,
             "required_columns": ["anno", "regione", "quota_rinnovabili_pct"],
         },
+        "mart_serie_italia": {
+            "min_rows": 20,
+            "required_columns": [
+                "anno", "produzione_totale_gwh_netta", "rinnovabili_gwh",
+                "quota_rinnovabili_pct", "termoelettrico_gwh", "quota_termoelettrico_pct", "n_regioni",
+            ],
+        },
+        "mart_composizione_fonte": {
+            "min_rows": 100,
+            "required_columns": ["anno", "fonte", "produzione_gwh_netta", "quota_nazionale_pct", "ranking_fonte"],
+        },
+        "mart_serie_regione_fonte": {
+            "min_rows": 1000,
+            "required_columns": ["anno", "regione", "fonte", "produzione_gwh_netta", "quota_regionale_pct"],
+        },
     },
     "terna_emissioni_co2": {
         "mart_emissioni_combustibile": {
@@ -70,14 +85,28 @@ MART_CONTRACTS = {
             "min_rows": 100,
             "required_columns": ["anno", "regione", "fonti", "potenza_totale_mw"],
         },
+        "mart_serie_italia": {
+            "min_rows": 20,
+            "required_columns": ["anno", "potenza_totale_mw", "n_fonti"],
+        },
+        "mart_composizione_fonte": {
+            "min_rows": 100,
+            "required_columns": ["anno", "fonti", "potenza_totale_mw", "quota_fonte_pct", "ranking_fonte"],
+        },
+        "mart_ranking_regione": {
+            "min_rows": 400,
+            "required_columns": ["anno", "regione", "potenza_totale_mw", "quota_nazionale_pct", "ranking_capacity"],
+        },
     },
 }
 
 
 def _find_mart_files(dataset: str, mart_name: str) -> list[Path]:
-    """Trova i parquet di un mart specifico."""
-    pattern = MART_DIR / f"{dataset}*" / f"{mart_name}*"
-    return list(pattern.parent.glob(f"{mart_name}*.parquet")) if pattern.parent.exists() else []
+    """Trova i parquet di un mart specifico (layout per anno o flat)."""
+    dataset_dir = MART_DIR / dataset
+    if not dataset_dir.exists():
+        return []
+    return sorted(dataset_dir.rglob(f"{mart_name}*.parquet"))
 
 
 @pytest.mark.smoke

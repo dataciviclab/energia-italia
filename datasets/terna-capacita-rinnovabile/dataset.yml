@@ -40,14 +40,39 @@ mart:
   tables:
     - name: "mart_regioni_fonti_nette"
       sql: "sql/mart.sql"
+    - name: "mart_serie_italia"
+      sql: "sql/mart_serie_italia.sql"
+    - name: "mart_composizione_fonte"
+      sql: "sql/mart_composizione_fonte.sql"
+    - name: "mart_ranking_regione"
+      sql: "sql/mart_ranking_regione.sql"
   required_tables:
     - "mart_regioni_fonti_nette"
+    - "mart_serie_italia"
+    - "mart_composizione_fonte"
+    - "mart_ranking_regione"
   validate:
     table_rules:
       mart_regioni_fonti_nette:
         required_columns: [anno, regione, fonti, potenza_totale_mw]
         primary_key: [anno, regione, fonti]
+        not_null: [anno, regione, fonti]
         min_rows: 50
+      mart_serie_italia:
+        required_columns: [anno, potenza_totale_mw, n_fonti]
+        primary_key: [anno]
+        not_null: [anno, potenza_totale_mw, n_fonti]
+        min_rows: 1
+      mart_composizione_fonte:
+        required_columns: [anno, fonti, potenza_totale_mw, quota_fonte_pct, ranking_fonte]
+        primary_key: [anno, fonti]
+        not_null: [anno, fonti, quota_fonte_pct, ranking_fonte]
+        min_rows: 3
+      mart_ranking_regione:
+        required_columns: [anno, regione, potenza_totale_mw, quota_nazionale_pct, ranking_capacity]
+        primary_key: [anno, regione]
+        not_null: [anno, regione, potenza_totale_mw, quota_nazionale_pct, ranking_capacity]
+        min_rows: 15
 
 validation:
   fail_on_error: true

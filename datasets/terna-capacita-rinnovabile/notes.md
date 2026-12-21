@@ -26,3 +26,30 @@ abbassato da 1000 a 800 come floor anti-troncatura.
 - 25.087 righe clean (2000–2024). La fonte ripete 435 combinazioni `[anno, tipo_capacita, regione, provincia, fonti]` (327 doppie, 108 triple; 136 con `potenza_mw` identica, 299 con due valori distinti).
 - `occorrenza` = `ROW_NUMBER()` su quelle dimensioni: identificativo tecnico di riga, non un ranking. PK `[anno, tipo_capacita, regione, provincia, fonti, occorrenza]`, righe preservate.
 - `potenza_mw` è `NULL` per combinazioni senza capacità dichiarata (non zero implicito).
+
+## Allineamento standard mart (2026-12-21)
+
+Run completo `raw → clean → mart` del 2026-12-21 su 25 anni (2000-2024): clean
+25.087 righe, 25 file; somma netta 997.323 MW (valori non null; 7.831 righe con
+`potenza_mw` NULL in clean, non zero implicito). `occorrenza>1` in 435 gruppi
+(978 righe), valori NULL/duplicati della fonte: restano preservati e il SUM li
+ignora se NULL.
+
+- `mart_regioni_fonti_nette` — invariato (2.436 righe in 25 anni): grano anno ×
+  regione × fonti, `potenza_totale_mw` (NULL per 2 celle nel 2024), `record_count`,
+  `quota_fonte_pct`, `ranking_capacity` (rank regionale ripetuto per fonte).
+- `mart_serie_italia` — **nuovo** (serie/KPI): 25 righe (una per anno),
+  `potenza_totale_mw`, `n_fonti`; solo `tipo_capacita = 'Netta'`. 2024: 73.858,3 MW
+  (Fotovoltaico 37.002,1 MW = 50,10%).
+- `mart_composizione_fonte` — **nuovo** (composition/series per fonte): 125 righe
+  (5 fonti × 25 anni), `potenza_totale_mw`, `quota_fonte_pct`, `ranking_fonte`.
+- `mart_ranking_regione` — **nuovo** (mappa/ranking): 500 righe (20 regioni × 25
+  anni), `potenza_totale_mw`, `quota_nazionale_pct`, `ranking_capacity`; 2024:
+  Lombardia 11.047 MW (14,96%), Puglia 7.181 MW (9,72%).
+- Riconciliazioni: per tutti gli anni `mart_serie_italia` = somma clean Netta;
+  quote per anno sommano 100%. L'anomalia 2009 Fotovoltaico Netta resta fedele
+  alla fonte (88,1 MW su 107 righe, vedi sopra).
+- Regole: `not_null` su chiavi/quote dei nuovi mart e su chiavi del vecchio;
+  `required_tables` aggiornato. Test: `tests/test_mart_semantica.py`.
+- DE: il loader `terna-fonti` legge ancora clean e filtra dal 2015; i nuovi mart
+  coprono 2000-2024 (il filtro editoriale resta nel loader/pagina).

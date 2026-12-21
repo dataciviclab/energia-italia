@@ -21,3 +21,34 @@ Terna Download Center, dataset `ElectricityBySource` (XLSX, foglio `Export`):
 ## Mart
 
 - `mart_mix_regioni` — `[anno, regione]`: totale regione, quota rinnovabili e mix per fonte.
+
+## Allineamento standard mart (2026-12-21)
+
+Run completo `raw → clean → mart` del 2026-12-21 su 25 anni: clean 17.652 righe,
+25 file, nessun NULL su anno/tipo/regione/provincia/fonte/valore; 158 gruppi
+duplicati (316 righe) con `produzione_gwh` diverso (in prevalenza
+Termoelettrico): sono righe distinte della fonte, preservate e sommate dai mart
+(come già faceva il loader clean). Fonti nette: Eolico, Fotovoltaico,
+Geotermoelettrico, Idrico, Termoelettrico + `Accumulo Stand Alone` dal 2023.
+
+- `mart_mix_regioni` — invariato (500 righe in 25 anni): 20 regioni/anno,
+  `totale_regione_gwh_netta`, `rinnovabili_gwh`, `quota_rinnovabili_pct`,
+  `ranking_rinnovabili`, `classificazione`. Nota: la vecchia nota diceva "mix per
+  fonte", ma il mart è per regione (il dettaglio per fonte è ora in
+  `mart_serie_regione_fonte`).
+- `mart_serie_italia` — **nuovo** (serie/KPI): 25 righe, `produzione_totale_gwh_netta`,
+  `rinnovabili_gwh`, `quota_rinnovabili_pct`, `termoelettrico_gwh`,
+  `quota_termoelettrico_pct`, `n_regioni`. 2024: 263.229,3 GWh netti,
+  rinnovabili 116.737,0 GWh (44,35%), termoelettrico 146.360,8 GWh (55,60%).
+- `mart_composizione_fonte` — **nuovo** (composition/series per fonte): 127 righe
+  (5 fonti/anno, +Accumulo Stand Alone nel 2023-2024), `produzione_gwh_netta`,
+  `quota_nazionale_pct`, `ranking_fonte`.
+- `mart_serie_regione_fonte` — **nuovo** (dettaglio/mix regionale): 1.892 righe,
+  `produzione_gwh_netta`, `quota_regionale_pct` sul totale netto regionale.
+- Riconciliazioni: per tutti gli anni `mart_serie_italia` = `mart_mix_regioni` =
+  somma clean Netta; quote per anno e per regione sommano 100%.
+- Dati 2017: nessuna anomalia nei dati correnti (Eolico 17.565,3 GWh su 93
+  province, Fotovoltaico 24.016,8 su 107; coerenti con 2016). La pagina DE
+  esclude ancora il 2017: da rivedere lato Explorer quando si migra il loader.
+- Regole: `not_null` su chiavi dei nuovi mart e `required_columns` estese;
+  `required_tables` aggiornato. Test: `tests/test_mart_semantica.py`.
