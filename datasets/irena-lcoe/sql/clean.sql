@@ -8,11 +8,11 @@ WITH base AS (
     SELECT
         -- Nomi canonici condivisi con `irena-costi-tecnologia` (Table S.1),
         -- cosi' i due dataset sono join-ready senza mapping a valle.
-        CASE trim(CAST("col1" AS VARCHAR))
+        CASE normalize_string("col1")
             WHEN 'Hydro' THEN 'Hydropower'
             WHEN 'Solar photovoltaic' THEN 'Solar PV'
             WHEN 'Solar thermal' THEN 'CSP'
-            ELSE trim(CAST("col1" AS VARCHAR))
+            ELSE normalize_string("col1")
         END AS tecnologia,
         "col2"  AS y2010,
         "col3"  AS y2011,
@@ -30,8 +30,7 @@ WITH base AS (
         "col15" AS y2023,
         "col16" AS y2024
     FROM raw_input
-    WHERE "col1" IS NOT NULL
-      AND trim(CAST("col1" AS VARCHAR)) <> ''
+    WHERE normalize_string("col1") IS NOT NULL
 ),
 unp AS (
     SELECT * FROM (
@@ -43,7 +42,7 @@ unp AS (
 )
 SELECT
     tecnologia,
-    CAST(replace(anno_col, 'y', '') AS INTEGER) AS anno,
+    cast_int(replace(anno_col, 'y', '')) AS anno,
     cast_double(lcoe_usd_kwh) AS lcoe_usd_kwh
 FROM unp
 WHERE cast_double(lcoe_usd_kwh) IS NOT NULL

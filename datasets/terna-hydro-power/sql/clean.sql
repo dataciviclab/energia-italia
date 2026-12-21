@@ -6,19 +6,19 @@
 
 with base as (
     select
-        cast("Anno" as integer) as anno,
-        trim(cast("Tipo produzione" as varchar)) as tipo_produzione,
-        trim(cast("Regione" as varchar)) as regione,
-        trim(cast("Provincia" as varchar)) as provincia,
+        cast_int("Anno") as anno,
+        normalize_string("Tipo produzione") as tipo_produzione,
+        normalize_string("Regione") as regione,
+        normalize_string("Provincia") as provincia,
         case
-            when trim(cast("Impianto idrico" as varchar)) like 'Serbatoio%' then 'Serbatoio'
-            else trim(cast("Impianto idrico" as varchar))
+            when normalize_string("Impianto idrico") like 'Serbatoio%' then 'Serbatoio'
+            else normalize_string("Impianto idrico")
         end as tipo_impianto,
-        cast("Produzione (GWh)" as double) as produzione_gwh
+        cast_double("Produzione (GWh)") as produzione_gwh
     from raw_input
-    where try_cast("Anno" as integer) is not null
-      and trim(cast("Regione" as varchar)) <> ''
-      and trim(cast("Provincia" as varchar)) <> ''
+    where cast_int("Anno") is not null
+      and normalize_string("Regione") is not null
+      and normalize_string("Provincia") is not null
 )
 -- La fonte può avere più righe per la stessa combinazione (es. Serbatoio con
 -- più bacini): `occorrenza` è un identificativo tecnico di riga, non un

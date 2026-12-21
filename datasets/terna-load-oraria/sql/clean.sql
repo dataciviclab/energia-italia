@@ -11,14 +11,13 @@ with base as (
     select
         cast(data_ora as timestamp) as data_ora,
         year(cast(data_ora as timestamp)) as anno,
-        trim(tipo_carico) as tipo_carico,
-        trim(zona) as zona,
+        normalize_string(tipo_carico) as tipo_carico,
+        normalize_string(zona) as zona,
         cast_double(carico_int || '.' || carico_dec) as carico_mw,
         cast_double(previsione_int || '.' || previsione_dec) as previsione_mw
     from raw_input
     where carico_int is not null
-      and zona is not null
-      and trim(zona) <> ''
+      and normalize_string(zona) is not null
 ),
 delta as (
     select

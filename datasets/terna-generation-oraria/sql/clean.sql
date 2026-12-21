@@ -13,11 +13,10 @@ with base as (
     select
         cast(data_ora as timestamp) as data_ora,
         year(cast(data_ora as timestamp)) as anno,
-        trim(fonte) as fonte,
+        normalize_string(fonte) as fonte,
         cast_double(parte_intera || '.' || parte_decimale) as generazione_gw
     from raw_input
-    where fonte is not null
-      and trim(fonte) <> ''
+    where normalize_string(fonte) is not null
       and parte_intera is not null
 ),
 delta as (
