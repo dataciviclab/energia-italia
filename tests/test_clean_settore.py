@@ -29,7 +29,7 @@ def test_clean_settore_normalizza_valle_e_forli() -> None:
             ) AS t("Anno", "Regione", "Provincia", "Settore", "Consumo (GWh)")
             """
         )
-        rel = con.execute(CLEAN_SQL.read_text())
+        rel = con.execute(CLEAN_SQL.read_text(encoding="utf-8"))
         names = [desc[0] for desc in rel.description]
         rows = [dict(zip(names, row)) for row in rel.fetchall()]
     finally:

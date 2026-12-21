@@ -31,7 +31,7 @@ def test_clean_storage_normalizza_regioni() -> None:
                    "Numero installazioni")
             """
         )
-        rel = con.execute(CLEAN_SQL.read_text())
+        rel = con.execute(CLEAN_SQL.read_text(encoding="utf-8"))
         names = [desc[0] for desc in rel.description]
         rows = [dict(zip(names, row)) for row in rel.fetchall()]
     finally:

@@ -28,7 +28,7 @@ def test_clean_emissioni_unifica_gas_naturale() -> None:
             ) AS t("Anno", "Combustibile", "Produzione", "Regione", "Emissioni (milioni di tonnellate)")
             """
         )
-        rows = con.execute(CLEAN_SQL.read_text()).fetchall()
+        rows = con.execute(CLEAN_SQL.read_text(encoding="utf-8")).fetchall()
     finally:
         con.close()
     gas = [row for row in rows if row[1] == "Gas naturale"]

@@ -20,7 +20,7 @@ def run_mart(sql_path: Path, columns: list[str], values: str) -> list[dict[str, 
             f"CREATE TABLE clean_input AS SELECT * FROM (VALUES {values}) "
             f"AS t({', '.join(columns)})"
         )
-        rel = con.execute(sql_path.read_text())
+        rel = con.execute(sql_path.read_text(encoding="utf-8"))
         names = [desc[0] for desc in rel.description]
         return [dict(zip(names, row)) for row in rel.fetchall()]
     finally:
@@ -399,7 +399,7 @@ def test_compose_capacity_factor_formula_e_flag(tmp_path: Path) -> None:
             f") AS t(anno,tipo_capacita,regione,fonti,potenza_mw)) "
             f"TO '{cap}' (FORMAT PARQUET)"
         )
-        sql = (COMPOSE / "mart_capacity_factor.sql").read_text()
+        sql = (COMPOSE / "mart_capacity_factor.sql").read_text(encoding="utf-8")
         sql = sql.replace("{support.fonte.clean}", str(fonte)).replace(
             "{support.capacita.clean}", str(cap)
         )
