@@ -5,12 +5,15 @@ from __future__ import annotations
 from pathlib import Path
 
 import duckdb
+import pytest
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 CLEAN_SQL = REPO_ROOT / "datasets" / "terna-storage-accumuli" / "sql" / "clean.sql"
 
 
+@pytest.mark.contract
 def test_clean_storage_normalizza_regioni() -> None:
+    """Contratto clean: regioni Terna normalizzate ai nomi canonici."""
     con = duckdb.connect()
     try:
         con.execute("CREATE OR REPLACE MACRO normalize_string(val) AS NULLIF(TRIM(val::VARCHAR), '')")

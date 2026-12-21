@@ -11,7 +11,7 @@ Terna Download Center, dataset `Storage` (XLSX, foglio `Export`).
 ## ⚠️ Il file 2025 escluso (semantica diversa)
 
 Il file `2025-12` **non è uno stock cumulato**: 82,97 MW / 155,73 MWh /
-11.263 installazioni contro i 10.008 MW / 66.153 MWh / 740.084 del 2024.
+11.263 installazioni contro i 10.018,1 MW / 66.154,3 MWh / 740.055 del 2024.
 Sembra un **incremento/parziale** (copre 22 combinazioni regione×fonte vs 49),
 non lo stato a fine anno. Mescolarlo al 2024 darebbe una serie sbagliata:
 escluso dagli `years`, da rivalutare quando Terna consolida.

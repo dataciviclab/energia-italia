@@ -39,6 +39,7 @@ CAP_VALUES = (
 )
 
 
+@pytest.mark.contract
 def test_capacity_serie_italia_somma_nette_e_ignora_lorda() -> None:
     rows = run_mart(CAPACITA / "mart_serie_italia.sql", CAP_COLUMNS, CAP_VALUES)
     by_anno = {row["anno"]: row for row in rows}
@@ -47,6 +48,7 @@ def test_capacity_serie_italia_somma_nette_e_ignora_lorda() -> None:
     assert by_anno[2023]["potenza_totale_mw"] == pytest.approx(50.0)
 
 
+@pytest.mark.contract
 def test_capacity_composizione_fonte_quote_e_ranking() -> None:
     rows = run_mart(CAPACITA / "mart_composizione_fonte.sql", CAP_COLUMNS, CAP_VALUES)
     row_2024 = {row["fonti"]: row for row in rows if row["anno"] == 2024}
@@ -58,6 +60,7 @@ def test_capacity_composizione_fonte_quote_e_ranking() -> None:
     assert sum(row["quota_fonte_pct"] for row in rows if row["anno"] == 2024) == pytest.approx(100.0)
 
 
+@pytest.mark.contract
 def test_capacity_ranking_regione_quote_e_rank() -> None:
     rows = run_mart(CAPACITA / "mart_ranking_regione.sql", CAP_COLUMNS, CAP_VALUES)
     by_reg = {row["regione"]: row for row in rows if row["anno"] == 2024}
@@ -81,6 +84,7 @@ FONTE_VALUES = (
 )
 
 
+@pytest.mark.contract
 def test_elettricita_serie_italia_totali_e_rinnovabili() -> None:
     rows = run_mart(FONTE / "mart_serie_italia.sql", FONTE_COLUMNS, FONTE_VALUES)
     by_anno = {row["anno"]: row for row in rows}
@@ -93,6 +97,7 @@ def test_elettricita_serie_italia_totali_e_rinnovabili() -> None:
     assert row["n_regioni"] == 2
 
 
+@pytest.mark.contract
 def test_elettricita_composizione_fonte_quote_e_ranking() -> None:
     rows = run_mart(FONTE / "mart_composizione_fonte.sql", FONTE_COLUMNS, FONTE_VALUES)
     row_2024 = {row["fonte"]: row for row in rows if row["anno"] == 2024}
@@ -104,6 +109,7 @@ def test_elettricita_composizione_fonte_quote_e_ranking() -> None:
     assert sum(row["quota_nazionale_pct"] for row in rows if row["anno"] == 2024) == pytest.approx(100.0)
 
 
+@pytest.mark.contract
 def test_elettricita_serie_regione_fonte_quote_regionali() -> None:
     rows = run_mart(FONTE / "mart_serie_regione_fonte.sql", FONTE_COLUMNS, FONTE_VALUES)
     liguria = {row["fonte"]: row for row in rows if row["anno"] == 2024 and row["regione"] == "Liguria"}
@@ -118,6 +124,7 @@ IRENA_LCOE = REPO_ROOT / "datasets" / "irena-lcoe" / "sql"
 STORAGE = REPO_ROOT / "datasets" / "terna-storage-accumuli" / "sql"
 
 
+@pytest.mark.contract
 def test_irena_costi_tecnologia_derivati() -> None:
     rows = run_mart(
         IRENA_COSTI / "mart_costi_tecnologia.sql",
@@ -139,6 +146,7 @@ def test_irena_costi_tecnologia_derivati() -> None:
     assert rows[0]["tecnologia"] == "Solar PV"
 
 
+@pytest.mark.contract
 def test_irena_lcoe_variazione_e_rank_per_anno() -> None:
     rows = run_mart(
         IRENA_LCOE / "mart_lcoe_tecnologia.sql",
@@ -155,6 +163,7 @@ def test_irena_lcoe_variazione_e_rank_per_anno() -> None:
     assert by_key[("Hydro", 2010)]["variazione_vs_2010_pct"] == pytest.approx(0.0)
 
 
+@pytest.mark.contract
 def test_storage_mart_aggregazioni() -> None:
     rows = run_mart(
         STORAGE / "mart_storage_configurazione.sql",
@@ -189,6 +198,7 @@ HYDRO = REPO_ROOT / "datasets" / "terna-hydro-power" / "sql"
 GME = REPO_ROOT / "datasets" / "gme-pun-storico" / "sql"
 
 
+@pytest.mark.contract
 def test_hydro_mart_somma_occorrenze_duplicate() -> None:
     rows = run_mart(
         HYDRO / "mart_idro_tipo_impianto.sql",
@@ -204,6 +214,7 @@ def test_hydro_mart_somma_occorrenze_duplicate() -> None:
     assert by_key[("Lorda", "Bacino")]["produzione_gwh"] == pytest.approx(20.0)
 
 
+@pytest.mark.contract
 def test_gme_pun_mensile_yoy_e_ma3() -> None:
     values = ",".join(
         [f"(2020,{m},{m}.0,{m}.0,{m}.0)" for m in range(1, 13)]
@@ -221,6 +232,7 @@ def test_gme_pun_mensile_yoy_e_ma3() -> None:
     assert by_key[(2020, 1)]["yoy_pct"] is None
 
 
+@pytest.mark.contract
 def test_gme_pun_annuale_media_e_mesi() -> None:
     rows = run_mart(
         GME / "mart_pun_annuale.sql",
@@ -239,6 +251,7 @@ BILANCIO = REPO_ROOT / "datasets" / "terna-bilancio-elettrico" / "sql"
 COPERTURA = REPO_ROOT / "datasets" / "terna-copertura-domanda" / "sql"
 
 
+@pytest.mark.contract
 def test_bilancio_confronto_ue_intensita_e_rank() -> None:
     cols = [
         "anno", "nazione", "produzione_neta_twh", "importazione_neta_twh",
@@ -261,6 +274,7 @@ def test_bilancio_confronto_ue_intensita_e_rank() -> None:
     assert by_n["Italy"]["rank_domanda"] == 3
 
 
+@pytest.mark.contract
 def test_bilancio_italia_copertura_import() -> None:
     cols = [
         "anno", "nazione", "produzione_neta_twh", "importazione_neta_twh",
@@ -282,6 +296,7 @@ def test_bilancio_italia_copertura_import() -> None:
     assert float(row["richiesta_twh"]) == pytest.approx(300.0)
 
 
+@pytest.mark.contract
 def test_copertura_nazionale_quota_con_pompaggi_negativi() -> None:
     rows = run_mart(
         COPERTURA / "mart_copertura_fonte_nazionale.sql",
@@ -305,6 +320,7 @@ GEN = REPO_ROOT / "datasets" / "terna-generation-oraria" / "sql"
 LOAD = REPO_ROOT / "datasets" / "terna-load-oraria" / "sql"
 
 
+@pytest.mark.contract
 def test_generation_mix_annuale_passo_variabile() -> None:
     rows = run_mart(
         GEN / "mart_mix_annuale.sql",
@@ -321,6 +337,7 @@ def test_generation_mix_annuale_passo_variabile() -> None:
     assert sum(float(row["quota_pct"]) for row in rows if row["anno"] == 2025) == pytest.approx(100.0)
 
 
+@pytest.mark.contract
 def test_load_carico_annuale_energia_previsione_e_filtro_italy() -> None:
     rows = run_mart(
         LOAD / "mart_carico_annuale.sql",
@@ -342,6 +359,7 @@ def test_load_carico_annuale_energia_previsione_e_filtro_italy() -> None:
     assert float(by_key[(2024, "market")]["energia_twh"]) == pytest.approx(0.02)
 
 
+@pytest.mark.contract
 def test_load_carico_zona_esclude_italy() -> None:
     rows = run_mart(
         LOAD / "mart_carico_zona.sql",

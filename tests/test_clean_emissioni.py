@@ -5,12 +5,15 @@ from __future__ import annotations
 from pathlib import Path
 
 import duckdb
+import pytest
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 CLEAN_SQL = REPO_ROOT / "datasets" / "terna-emissioni-co2" / "sql" / "clean.sql"
 
 
+@pytest.mark.regression
 def test_clean_emissioni_unifica_gas_naturale() -> None:
+    """regression: PR #43 — unifica Gas naturale/Gas Naturale nel clean."""
     con = duckdb.connect()
     try:
         con.execute("CREATE OR REPLACE MACRO normalize_string(val) AS NULLIF(TRIM(val::VARCHAR), '')")
