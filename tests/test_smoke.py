@@ -82,6 +82,42 @@ MART_CONTRACTS = {
             "required_columns": ["anno", "regione", "tipo_produzione", "tipo_impianto", "produzione_gwh"],
         },
     },
+    "terna_generation_oraria": {
+        "mart_mix_annuale": {
+            "min_rows": 40,
+            "required_columns": ["anno", "fonte", "gwh", "quota_pct"],
+        },
+        "mart_mix_mensile": {
+            "min_rows": 500,
+            "required_columns": ["anno", "mese", "fonte", "gwh"],
+        },
+        "mart_profilo_orario": {
+            "min_rows": 1000,
+            "required_columns": ["anno", "ora", "fonte", "media_gw"],
+        },
+    },
+    "terna_load_oraria": {
+        "mart_carico_annuale": {
+            "min_rows": 10,
+            "required_columns": ["anno", "tipo_carico", "energia_twh", "media_gw"],
+        },
+        "mart_carico_mensile": {
+            "min_rows": 140,
+            "required_columns": ["anno", "mese", "tipo_carico", "energia_twh"],
+        },
+        "mart_profilo_carico": {
+            "min_rows": 280,
+            "required_columns": ["anno", "ora", "tipo_carico", "media_gw"],
+        },
+        "mart_carico_zona": {
+            "min_rows": 80,
+            "required_columns": ["anno", "zona", "tipo_carico", "energia_twh"],
+        },
+        "mart_ore_alta_domanda": {
+            "min_rows": 40,
+            "required_columns": ["anno", "tipo_carico", "soglia_gw", "ore"],
+        },
+    },
     "irena_costi_tecnologia": {
         "mart_costi_tecnologia": {
             "min_rows": 7,

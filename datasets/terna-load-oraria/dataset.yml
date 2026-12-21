@@ -92,24 +92,29 @@ mart:
       # 2019-2020 hanno la sola serie total (MarketLoad esiste dal 2021):
       # le soglie min_rows valgono per l'anno piu' magro (una sola serie).
       mart_carico_annuale:
-        required_columns: [anno, tipo_carico, energia_twh, media_gw, max_gw, errore_previsione_medio_mw]
+        required_columns: [anno, tipo_carico, energia_twh, media_gw, max_gw, min_gw, errore_previsione_medio_mw, errore_previsione_p95_mw]
         primary_key: [anno, tipo_carico]
+        not_null: [anno, tipo_carico, energia_twh, media_gw, max_gw, min_gw, errore_previsione_medio_mw, errore_previsione_p95_mw]
         min_rows: 1
       mart_carico_mensile:
         required_columns: [anno, mese, tipo_carico, energia_twh, media_gw]
         primary_key: [anno, mese, tipo_carico]
+        not_null: [anno, mese, tipo_carico, energia_twh, media_gw]
         min_rows: 12
       mart_profilo_carico:
         required_columns: [anno, ora, tipo_carico, media_gw]
         primary_key: [anno, ora, tipo_carico]
+        not_null: [anno, ora, tipo_carico, media_gw]
         min_rows: 24
       mart_carico_zona:
-        required_columns: [anno, zona, tipo_carico, energia_twh, media_gw]
+        required_columns: [anno, zona, tipo_carico, energia_twh, media_gw, max_gw]
         primary_key: [anno, zona, tipo_carico]
+        not_null: [anno, zona, tipo_carico, energia_twh, media_gw, max_gw]
         min_rows: 6
       mart_ore_alta_domanda:
         required_columns: [anno, tipo_carico, soglia_gw, ore]
         primary_key: [anno, tipo_carico, soglia_gw]
+        not_null: [anno, tipo_carico, soglia_gw, ore]
         min_rows: 4
 
 validation:

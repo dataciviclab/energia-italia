@@ -299,3 +299,58 @@ def test_copertura_nazionale_quota_con_pompaggi_negativi() -> None:
     assert float(by_f["Fotovoltaico"]["quota_pct"]) == pytest.approx(150.0)
     assert float(by_f["Pompaggi"]["quota_pct"]) == pytest.approx(-50.0)
     assert sum(float(row["quota_pct"]) for row in rows) == pytest.approx(100.0)
+
+
+GEN = REPO_ROOT / "datasets" / "terna-generation-oraria" / "sql"
+LOAD = REPO_ROOT / "datasets" / "terna-load-oraria" / "sql"
+
+
+def test_generation_mix_annuale_passo_variabile() -> None:
+    rows = run_mart(
+        GEN / "mart_mix_annuale.sql",
+        columns=["anno", "fonte", "generazione_gw", "passo_ore"],
+        values=(
+            "(2024,'Wind',10.0,1.0),(2024,'Wind',20.0,1.0),"
+            "(2025,'Wind',10.0,0.25),(2025,'Solar',30.0,0.25)"
+        ),
+    )
+    by_key = {(row["anno"], row["fonte"]): row for row in rows}
+    assert float(by_key[(2024, "Wind")]["gwh"]) == pytest.approx(30.0)
+    assert float(by_key[(2025, "Wind")]["gwh"]) == pytest.approx(2.5)
+    assert float(by_key[(2025, "Solar")]["gwh"]) == pytest.approx(7.5)
+    assert sum(float(row["quota_pct"]) for row in rows if row["anno"] == 2025) == pytest.approx(100.0)
+
+
+def test_load_carico_annuale_energia_previsione_e_filtro_italy() -> None:
+    rows = run_mart(
+        LOAD / "mart_carico_annuale.sql",
+        columns=["anno", "zona", "tipo_carico", "carico_mw", "previsione_mw", "passo_ore"],
+        values=(
+            "(2024,'Italy','total',120000.0,100000.0,0.25),"
+            "(2024,'Italy','total',200000.0,220000.0,0.25),"
+            "(2024,'North','total',500000.0,400000.0,0.25),"
+            "(2024,'Italy','market',80000.0,70000.0,0.25)"
+        ),
+    )
+    by_key = {(row["anno"], row["tipo_carico"]): row for row in rows}
+    total = by_key[(2024, "total")]
+    assert float(total["energia_twh"]) == pytest.approx(0.08)  # 320000 MW * 0.25h / 1e6
+    assert float(total["media_gw"]) == pytest.approx(160.0)
+    assert float(total["max_gw"]) == pytest.approx(200.0)
+    assert float(total["min_gw"]) == pytest.approx(120.0)
+    assert float(total["errore_previsione_medio_mw"]) == pytest.approx(20000.0)
+    assert float(by_key[(2024, "market")]["energia_twh"]) == pytest.approx(0.02)
+
+
+def test_load_carico_zona_esclude_italy() -> None:
+    rows = run_mart(
+        LOAD / "mart_carico_zona.sql",
+        columns=["anno", "zona", "tipo_carico", "carico_mw", "previsione_mw", "passo_ore"],
+        values=(
+            "(2024,'Italy','total',1000.0,900.0,0.25),"
+            "(2024,'North','total',500.0,400.0,0.25),"
+            "(2024,'Sicily','total',200.0,300.0,0.25)"
+        ),
+    )
+    assert {row["zona"] for row in rows} == {"North", "Sicily"}
+    assert all(row["zona"] != "Italy" for row in rows)

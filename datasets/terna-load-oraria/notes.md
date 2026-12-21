@@ -116,3 +116,14 @@ Sblocca qualsiasi dataset multi-source con `inject_column`.
 
 - 3.295.910 righe clean (2019–2025). La fonte ripete 348 timestamp per la stessa combinazione `tipo_carico × zona` (tutti doppi, 348 righe in più), al cambio dell'ora legale: `carico_mw` diverso in tutti i 348 gruppi, `previsione_mw` diversa in 345 e identica in 3.
 - `occorrenza` = `ROW_NUMBER()` su `[data_ora, tipo_carico, zona]`: identificativo tecnico di riga, non un ranking. PK `[data_ora, tipo_carico, zona, occorrenza]`, righe preservate.
+
+
+## Allineamento standard mart (2026-12-21)
+
+Clean → mart da raw locale 2026-12-21 (7 anni): clean 3.295.910 righe, nessun
+NULL; mart `carico_annuale` 12 righe, `carico_mensile` 144, `profilo_carico`
+288, `carico_zona` 82, `ore_alta_domanda` 48, nessun NULL. Cross-check con
+bilancio 2022/2023 confermato (315,06 vs 315,01 TWh; 306,00 vs 305,62 TWh).
+Zone/stagionalità: 2019-2020 solo `total` e 6 zone (no Calabria); 2021+ due
+serie e 7 zone (Calabria entra nel 2021). Aggiunti `not_null` su tutti i mart,
+`required_columns` complete e test fixture (energia, zona, soglie, profilo).
