@@ -1,15 +1,15 @@
 with base as (
     select
-        cast("Anno" as integer) as anno,
-        trim(cast("Tipo capacità" as varchar)) as tipo_capacita,
-        trim(cast("Regione" as varchar)) as regione,
-        trim(cast("Provincia" as varchar)) as provincia,
-        trim(cast("Fonti" as varchar)) as fonti,
-        cast("Potenza efficiente (MW)" as double) as potenza_mw
+        cast_int("Anno") as anno,
+        normalize_string("Tipo capacità") as tipo_capacita,
+        normalize_string("Regione") as regione,
+        normalize_string("Provincia") as provincia,
+        normalize_string("Fonti") as fonti,
+        cast_double("Potenza efficiente (MW)") as potenza_mw
     from raw_input
-    where try_cast("Anno" as integer) is not null
-      and trim(cast("Regione" as varchar)) <> ''
-      and trim(cast("Provincia" as varchar)) <> ''
+    where cast_int("Anno") is not null
+      and normalize_string("Regione") is not null
+      and normalize_string("Provincia") is not null
 )
 -- La fonte può ripetere la stessa combinazione anno×tipo×regione×provincia×fonte
 -- (valori NULL o duplicati): `occorrenza` è un identificativo tecnico di riga,

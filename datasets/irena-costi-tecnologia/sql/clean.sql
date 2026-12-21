@@ -8,7 +8,7 @@
 -- Le variazioni percentuali sono frazioni (0.05 = 5%) → * 100.
 
 SELECT
-    trim(CAST("col1" AS VARCHAR)) AS tecnologia,
+    normalize_string("col1") AS tecnologia,
     cast_double(replace(CAST("col2" AS VARCHAR), ' ', '')) AS capex_2010_usd_kw,
     cast_double(replace(CAST("col3" AS VARCHAR), ' ', '')) AS capex_2024_usd_kw,
     ROUND(100.0 * cast_double("col4"), 1) AS capex_var_pct,
@@ -19,6 +19,5 @@ SELECT
     cast_double("col9") AS lcoe_2024_usd_kwh,
     ROUND(100.0 * cast_double("col10"), 1) AS lcoe_var_pct
 FROM raw_input
-WHERE "col1" IS NOT NULL
-  AND trim(CAST("col1" AS VARCHAR)) <> ''
+WHERE normalize_string("col1") IS NOT NULL
 ORDER BY tecnologia

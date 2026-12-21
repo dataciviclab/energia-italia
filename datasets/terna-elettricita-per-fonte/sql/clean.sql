@@ -4,14 +4,14 @@
 
 with base as (
     SELECT
-        CAST("Anno" AS INTEGER) AS anno,
-        TRIM(CAST("Tipo produzione" AS VARCHAR)) AS tipo_produzione,
-        TRIM(CAST("Regione" AS VARCHAR)) AS regione,
-        TRIM(CAST("Provincia" AS VARCHAR)) AS provincia,
-        TRIM(CAST("Fonte" AS VARCHAR)) AS fonte,
-        CAST("Produzione (GWh)" AS DOUBLE) AS produzione_gwh
+        cast_int("Anno") AS anno,
+        normalize_string("Tipo produzione") AS tipo_produzione,
+        normalize_string("Regione") AS regione,
+        normalize_string("Provincia") AS provincia,
+        normalize_string("Fonte") AS fonte,
+        cast_double("Produzione (GWh)") AS produzione_gwh
     FROM raw_input
-    WHERE TRY_CAST("Anno" AS INTEGER) IS NOT NULL
+    WHERE cast_int("Anno") IS NOT NULL
       AND "Produzione (GWh)" IS NOT NULL
 )
 -- La fonte ripete alcune combinazioni anno×tipo×regione×provincia×fonte con

@@ -5,24 +5,24 @@
 -- normalizzate ai nomi canonici usati negli altri dataset del repo.
 
 select
-    cast("Anno" as integer) as anno,
-    cast("Mese" as integer) as mese,
-    trim(cast("Zona mercato" as varchar)) as zona_mercato,
-    case trim(cast("Regione" as varchar))
+    cast_int("Anno") as anno,
+    cast_int("Mese") as mese,
+    normalize_string("Zona mercato") as zona_mercato,
+    case normalize_string("Regione")
         when 'Emilia Romagna' then 'Emilia-Romagna'
         when 'Friuli Venezia Giulia' then 'Friuli-Venezia Giulia'
         when 'Trentino Alto Adige' then 'Trentino-Alto Adige'
         when 'Valle d''aosta' then 'Valle d''Aosta'
-        else trim(cast("Regione" as varchar))
+        else normalize_string("Regione")
     end as regione,
-    trim(cast("Provincia" as varchar)) as provincia,
-    trim(cast("Classe di potenza dell'impianto" as varchar)) as classe_potenza,
-    trim(cast("Tipo configurazione" as varchar)) as tipo_configurazione,
-    trim(cast("Fonte" as varchar)) as fonte,
-    trim(cast("Livello tensione" as varchar)) as livello_tensione,
-    cast("Potenza attiva nominale (MW)" as double) as potenza_mw,
-    cast("Capacità (MWh)" as double) as capacita_mwh,
-    cast("Numero installazioni" as integer) as n_installazioni
+    normalize_string("Provincia") as provincia,
+    normalize_string("Classe di potenza dell'impianto") as classe_potenza,
+    normalize_string("Tipo configurazione") as tipo_configurazione,
+    normalize_string("Fonte") as fonte,
+    normalize_string("Livello tensione") as livello_tensione,
+    cast_double("Potenza attiva nominale (MW)") as potenza_mw,
+    cast_double("Capacità (MWh)") as capacita_mwh,
+    cast_int("Numero installazioni") as n_installazioni
 from raw_input
-where try_cast("Anno" as integer) is not null
-  and trim(cast("Regione" as varchar)) <> ''
+where cast_int("Anno") is not null
+  and normalize_string("Regione") is not null
