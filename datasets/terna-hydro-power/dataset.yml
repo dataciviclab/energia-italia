@@ -49,6 +49,7 @@ mart:
       mart_idro_tipo_impianto:
         required_columns: [anno, regione, tipo_produzione, tipo_impianto, produzione_gwh]
         primary_key: [anno, regione, tipo_produzione, tipo_impianto]
+        not_null: [anno, regione, tipo_produzione, tipo_impianto, produzione_gwh]
         min_rows: 50
 
 validation:

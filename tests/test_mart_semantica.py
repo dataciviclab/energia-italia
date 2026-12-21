@@ -183,3 +183,53 @@ def test_storage_mart_aggregazioni() -> None:
     assert by_key[("Lombardia", "Solare")]["potenza_mw"] == pytest.approx(5.0)
     assert by_key[("Lombardia", "Solare")]["n_installazioni"] == 12
     assert by_key[("Piemonte", "Idroelettrico pompaggio puro")]["capacita_mwh"] == pytest.approx(200.0)
+
+
+HYDRO = REPO_ROOT / "datasets" / "terna-hydro-power" / "sql"
+GME = REPO_ROOT / "datasets" / "gme-pun-storico" / "sql"
+
+
+def test_hydro_mart_somma_occorrenze_duplicate() -> None:
+    rows = run_mart(
+        HYDRO / "mart_idro_tipo_impianto.sql",
+        columns=["anno", "regione", "tipo_produzione", "tipo_impianto", "produzione_gwh"],
+        values=(
+            "(2024,'Lombardia','Netta','Bacino',10.5),"
+            "(2024,'Lombardia','Netta','Bacino',1.5),"
+            "(2024,'Lombardia','Lorda','Bacino',20.0)"
+        ),
+    )
+    by_key = {(row["tipo_produzione"], row["tipo_impianto"]): row for row in rows}
+    assert by_key[("Netta", "Bacino")]["produzione_gwh"] == pytest.approx(12.0)
+    assert by_key[("Lorda", "Bacino")]["produzione_gwh"] == pytest.approx(20.0)
+
+
+def test_gme_pun_mensile_yoy_e_ma3() -> None:
+    values = ",".join(
+        [f"(2020,{m},{m}.0,{m}.0,{m}.0)" for m in range(1, 13)]
+        + ["(2021,1,13.0,13.0,13.0)"]
+    )
+    rows = run_mart(
+        GME / "mart_pun_mensile.sql",
+        columns=["anno", "mese", "pun_eur_kwh", "psv_eur_smc", "pe_eur_kwh"],
+        values=values,
+    )
+    by_key = {(row["anno"], row["mese"]): row for row in rows}
+    jan21 = by_key[(2021, 1)]
+    assert jan21["yoy_pct"] == pytest.approx(1200.0)  # (13 - 1) / 1 * 100
+    assert jan21["ma3"] == pytest.approx(12.0)  # avg(2020-11, 2020-12, 2021-01)
+    assert by_key[(2020, 1)]["yoy_pct"] is None
+
+
+def test_gme_pun_annuale_media_e_mesi() -> None:
+    rows = run_mart(
+        GME / "mart_pun_annuale.sql",
+        columns=["anno", "pun_eur_kwh", "psv_eur_smc", "pe_eur_kwh"],
+        values="(2020,0.1,0.2,0.3),(2020,0.3,0.4,0.5)",
+    )
+    assert len(rows) == 1
+    row = rows[0]
+    assert row["mesi"] == 2
+    assert float(row["pun_medio_kwh"]) == pytest.approx(0.2)
+    assert float(row["pun_min_kwh"]) == pytest.approx(0.1)
+    assert float(row["pun_max_kwh"]) == pytest.approx(0.3)

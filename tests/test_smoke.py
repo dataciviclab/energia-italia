@@ -70,6 +70,18 @@ MART_CONTRACTS = {
             "required_columns": ["anno", "nazione", "produzione_neta_twh"],
         },
     },
+    "terna_elettricita_per_settore": {
+        "mart_consumi_settore_provincia": {
+            "min_rows": 1000,
+            "required_columns": ["anno", "regione", "settore", "consumo_gwh"],
+        },
+    },
+    "terna_hydro_power": {
+        "mart_idro_tipo_impianto": {
+            "min_rows": 1000,
+            "required_columns": ["anno", "regione", "tipo_produzione", "tipo_impianto", "produzione_gwh"],
+        },
+    },
     "irena_costi_tecnologia": {
         "mart_costi_tecnologia": {
             "min_rows": 7,

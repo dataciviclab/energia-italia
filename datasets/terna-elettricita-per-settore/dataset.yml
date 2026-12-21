@@ -46,6 +46,7 @@ mart:
       mart_consumi_settore_provincia:
         required_columns: [anno, regione, settore, consumo_gwh]
         primary_key: [anno, regione, settore]
+        not_null: [anno, regione, settore, consumo_gwh]
         min_rows: 15
 
 validation:
