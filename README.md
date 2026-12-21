@@ -59,8 +59,11 @@ df = con.sql("SELECT * FROM read_parquet('out/data/clean/terna_copertura_domanda
 ### Query SQL
 
 ```bash
-make run-all          # esegui tutti i dataset
-make check            # valida le config
+make run-all          # batch dataset → compose
+make run-all YEARS=latest   # solo ultimo anno configurato per dataset
+make run-clean        # solo layer clean (input raw in locale)
+make run/<slug>       # un solo dataset (es. run/irena-lcoe)
+make check            # preflight aggregato di dataset e compose
 ```
 
 ## Dashboard
