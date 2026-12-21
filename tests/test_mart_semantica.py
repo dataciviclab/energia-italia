@@ -372,3 +372,44 @@ def test_load_carico_zona_esclude_italy() -> None:
     )
     assert {row["zona"] for row in rows} == {"North", "Sicily"}
     assert all(row["zona"] != "Italy" for row in rows)
+
+
+COMPOSE = REPO_ROOT / "compose" / "energia-incroci" / "sql"
+
+
+@pytest.mark.contract
+def test_compose_capacity_factor_formula_e_flag(tmp_path: Path) -> None:
+    """Compose: CF = produzione/(potenza*8.76), flag fuori range, Lorda esclusa."""
+    con = duckdb.connect()
+    try:
+        fonte = tmp_path / "fonte.parquet"
+        cap = tmp_path / "capacita.parquet"
+        con.execute(
+            f"COPY (SELECT * FROM (VALUES "
+            f"(2024,'Netta','Lombardia','Fotovoltaico',800.0),"
+            f"(2024,'Netta','Lazio','Fotovoltaico',100.0),"
+            f"(2024,'Lorda','Lombardia','Fotovoltaico',999.0)"
+            f") AS t(anno,tipo_produzione,regione,fonte,produzione_gwh)) "
+            f"TO '{fonte}' (FORMAT PARQUET)"
+        )
+        con.execute(
+            f"COPY (SELECT * FROM (VALUES "
+            f"(2024,'Netta','Lombardia','Fotovoltaico',500.0),"
+            f"(2024,'Netta','Lazio','Fotovoltaico',10.0)"
+            f") AS t(anno,tipo_capacita,regione,fonti,potenza_mw)) "
+            f"TO '{cap}' (FORMAT PARQUET)"
+        )
+        sql = (COMPOSE / "mart_capacity_factor.sql").read_text()
+        sql = sql.replace("{support.fonte.clean}", str(fonte)).replace(
+            "{support.capacita.clean}", str(cap)
+        )
+        rel = con.execute(sql)
+        names = [d[0] for d in rel.description]
+        rows = {row[names.index("regione")]: dict(zip(names, row)) for row in rel.fetchall()}
+    finally:
+        con.close()
+    assert set(rows) == {"Lombardia", "Lazio"}
+    assert float(rows["Lombardia"]["capacity_factor_pct"]) == pytest.approx(18.3)
+    assert rows["Lombardia"]["cf_sospetto"] is False
+    assert float(rows["Lazio"]["capacity_factor_pct"]) == pytest.approx(114.2)
+    assert rows["Lazio"]["cf_sospetto"] is True
