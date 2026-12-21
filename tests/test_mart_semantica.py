@@ -233,3 +233,69 @@ def test_gme_pun_annuale_media_e_mesi() -> None:
     assert float(row["pun_medio_kwh"]) == pytest.approx(0.2)
     assert float(row["pun_min_kwh"]) == pytest.approx(0.1)
     assert float(row["pun_max_kwh"]) == pytest.approx(0.3)
+
+
+BILANCIO = REPO_ROOT / "datasets" / "terna-bilancio-elettrico" / "sql"
+COPERTURA = REPO_ROOT / "datasets" / "terna-copertura-domanda" / "sql"
+
+
+def test_bilancio_confronto_ue_intensita_e_rank() -> None:
+    cols = [
+        "anno", "nazione", "produzione_neta_twh", "importazione_neta_twh",
+        "richiesta_twh", "emissioni_co2_mt", "produzione_totale_gwh",
+    ]
+    rows = run_mart(
+        BILANCIO / "mart_confronto_ue.sql",
+        columns=cols,
+        values=(
+            "(2023,'Italy',250.0,50.0,300.0,60.0,240000.0),"
+            "(2023,'Germany',450.0,10.0,460.0,150.0,450000.0),"
+            "(2023,'France',500.0,-50.0,450.0,10.0,500000.0)"
+        ),
+    )
+    by_n = {row["nazione"]: row for row in rows}
+    assert float(by_n["Germany"]["intensita_carbone"]) == pytest.approx(333.33)
+    assert float(by_n["Italy"]["intensita_carbone"]) == pytest.approx(250.0)
+    assert by_n["Germany"]["rank_domanda"] == 1
+    assert by_n["France"]["rank_domanda"] == 2
+    assert by_n["Italy"]["rank_domanda"] == 3
+
+
+def test_bilancio_italia_copertura_import() -> None:
+    cols = [
+        "anno", "nazione", "produzione_neta_twh", "importazione_neta_twh",
+        "richiesta_twh", "consumi_twh", "emissioni_co2_mt",
+        "produzione_termo_gwh", "produzione_totale_gwh",
+        "emissioni_co2_termo_gr_kwh", "emissioni_co2_totali_gr_kwh",
+    ]
+    rows = run_mart(
+        BILANCIO / "mart_bilancio_italia.sql",
+        columns=cols,
+        values=(
+            "(2023,'Italy',250.0,50.0,300.0,280.0,60.0,150000.0,240000.0,400.0,250.0),"
+            "(2023,'France',500.0,-10.0,450.0,400.0,10.0,10000.0,500000.0,20.0,20.0)"
+        ),
+    )
+    assert len(rows) == 1
+    row = rows[0]
+    assert float(row["copertura_import_pct"]) == pytest.approx(16.67)
+    assert float(row["richiesta_twh"]) == pytest.approx(300.0)
+
+
+def test_copertura_nazionale_quota_con_pompaggi_negativi() -> None:
+    rows = run_mart(
+        COPERTURA / "mart_copertura_fonte_nazionale.sql",
+        columns=["anno", "regione", "fonte", "copertura_gwh"],
+        values=(
+            "(2024,'Lombardia','Fotovoltaico',100.0),"
+            "(2024,'Piemonte','Fotovoltaico',50.0),"
+            "(2024,'Lombardia','Pompaggi',-30.0),"
+            "(2024,'Piemonte','Pompaggi',-20.0)"
+        ),
+    )
+    by_f = {row["fonte"]: row for row in rows}
+    assert float(by_f["Fotovoltaico"]["copertura_gwh"]) == pytest.approx(150.0)
+    assert float(by_f["Pompaggi"]["copertura_gwh"]) == pytest.approx(-50.0)
+    assert float(by_f["Fotovoltaico"]["quota_pct"]) == pytest.approx(150.0)
+    assert float(by_f["Pompaggi"]["quota_pct"]) == pytest.approx(-50.0)
+    assert sum(float(row["quota_pct"]) for row in rows) == pytest.approx(100.0)

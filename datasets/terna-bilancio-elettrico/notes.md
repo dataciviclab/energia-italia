@@ -23,3 +23,15 @@ a metà): mancavano tutti i paesi da L a Z e `mart_confronto_ue` usciva a 9/15 p
 
 - 418 righe clean (2022–2023, 209 nazioni per anno); 0 duplicati su `[anno, nazione]`, 0 NULL sulla chiave.
 - Colonne misura nullable nella fonte: 74 righe senza produzione/richiesta/consumi, 51 senza emissioni e termoelettrico.
+
+
+## Allineamento standard mart (2026-12-21)
+
+Run completo `raw → clean → mart` del 2026-12-21: 418 righe clean (209 nazioni × 2
+anni, 2022-2023), 0 duplicati chiave; misure nullable nella fonte (74 righe senza
+produzione/richiesta/consumi, 51 senza emissioni/termoelettrico). `mart_bilancio_italia`
+2 righe (una per anno, 11 colonne), `mart_confronto_ue` 15 righe/anno senza NULL
+(15 paesi UE selezionati, `intensita_carbone` in g CO2/kWh, `rank_domanda` per
+richiesta). Italia 2023: richiesta 305,62 TWh, import netto 49,05 TWh (16,05%),
+intensità carbonio 253,94 g/kWh. `required_columns` estese e `not_null` su tutti
+i campi dei mart. Test: `tests/test_mart_semantica.py`.
