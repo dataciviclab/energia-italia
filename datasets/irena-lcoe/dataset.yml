@@ -54,8 +54,9 @@ mart:
   validate:
     table_rules:
       mart_lcoe_tecnologia:
-        required_columns: [tecnologia, anno, lcoe_usd_kwh, variazione_vs_2010_pct]
+        required_columns: [tecnologia, anno, lcoe_usd_kwh, variazione_vs_2010_pct, rank_costo]
         primary_key: [tecnologia, anno]
+        not_null: [tecnologia, anno, lcoe_usd_kwh, variazione_vs_2010_pct, rank_costo]
         min_rows: 90
 
 validation:

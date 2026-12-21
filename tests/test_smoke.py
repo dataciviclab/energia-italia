@@ -70,6 +70,28 @@ MART_CONTRACTS = {
             "required_columns": ["anno", "nazione", "produzione_neta_twh"],
         },
     },
+    "irena_costi_tecnologia": {
+        "mart_costi_tecnologia": {
+            "min_rows": 7,
+            "required_columns": ["tecnologia", "capex_2024_usd_kw", "cf_2023_pct", "lcoe_2024_usd_kwh"],
+        },
+    },
+    "irena_lcoe": {
+        "mart_lcoe_tecnologia": {
+            "min_rows": 90,
+            "required_columns": ["tecnologia", "anno", "lcoe_usd_kwh", "variazione_vs_2010_pct", "rank_costo"],
+        },
+    },
+    "terna_storage_accumuli": {
+        "mart_storage_regione_fonte": {
+            "min_rows": 15,
+            "required_columns": ["anno", "regione", "fonte", "potenza_mw", "capacita_mwh", "n_installazioni"],
+        },
+        "mart_storage_configurazione": {
+            "min_rows": 3,
+            "required_columns": ["anno", "tipo_configurazione", "potenza_mw", "capacita_mwh", "n_installazioni"],
+        },
+    },
     "gme_pun_storico": {
         "mart_pun_mensile": {
             "min_rows": 50,

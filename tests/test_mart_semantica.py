@@ -111,3 +111,75 @@ def test_elettricita_serie_regione_fonte_quote_regionali() -> None:
     assert liguria["Termoelettrico"]["produzione_gwh_netta"] == pytest.approx(200.0)
     assert liguria["Fotovoltaico"]["quota_regionale_pct"] == pytest.approx(37.5)
     assert sum(row["quota_regionale_pct"] for row in rows if row["anno"] == 2024 and row["regione"] == "Liguria") == pytest.approx(100.0)
+
+
+IRENA_COSTI = REPO_ROOT / "datasets" / "irena-costi-tecnologia" / "sql"
+IRENA_LCOE = REPO_ROOT / "datasets" / "irena-lcoe" / "sql"
+STORAGE = REPO_ROOT / "datasets" / "terna-storage-accumuli" / "sql"
+
+
+def test_irena_costi_tecnologia_derivati() -> None:
+    rows = run_mart(
+        IRENA_COSTI / "mart_costi_tecnologia.sql",
+        columns=[
+            "tecnologia", "capex_2010_usd_kw", "capex_2024_usd_kw", "capex_var_pct",
+            "cf_2010_pct", "cf_2023_pct", "cf_var_pct",
+            "lcoe_2010_usd_kwh", "lcoe_2024_usd_kwh", "lcoe_var_pct",
+        ],
+        values=(
+            "('Solar PV',5000.0,700.0,-86.0,15.0,17.0,13.3,0.4,0.04,-90.0),"
+            "('Hydro',1500.0,2200.0,46.7,44.0,48.0,9.1,0.04,0.06,50.0)"
+        ),
+    )
+    assert len(rows) == 2
+    solar = next(row for row in rows if row["tecnologia"] == "Solar PV")
+    assert solar["capex_per_mw_2024_usd"] == pytest.approx(700_000.0)
+    assert solar["mwh_per_mw_anno"] == pytest.approx(1489.0)
+    # ordinamento per lcoe_2024 crescente
+    assert rows[0]["tecnologia"] == "Solar PV"
+
+
+def test_irena_lcoe_variazione_e_rank_per_anno() -> None:
+    rows = run_mart(
+        IRENA_LCOE / "mart_lcoe_tecnologia.sql",
+        columns=["tecnologia", "anno", "lcoe_usd_kwh"],
+        values=(
+            "('Solar PV',2010,0.40),('Solar PV',2020,0.05),"
+            "('Hydro',2010,0.04),('Hydro',2020,0.04)"
+        ),
+    )
+    by_key = {(row["tecnologia"], row["anno"]): row for row in rows}
+    assert by_key[("Solar PV", 2020)]["variazione_vs_2010_pct"] == pytest.approx(-87.5)
+    assert by_key[("Solar PV", 2020)]["rank_costo"] == 2
+    assert by_key[("Hydro", 2020)]["rank_costo"] == 1
+    assert by_key[("Hydro", 2010)]["variazione_vs_2010_pct"] == pytest.approx(0.0)
+
+
+def test_storage_mart_aggregazioni() -> None:
+    rows = run_mart(
+        STORAGE / "mart_storage_configurazione.sql",
+        columns=["anno", "tipo_configurazione", "potenza_mw", "capacita_mwh", "n_installazioni"],
+        values=(
+            "(2024,'Altro',10.5,20.0,2),(2024,'Altro',1.5,4.0,1),"
+            "(2024,'Post-produzione',5.0,10.0,3)"
+        ),
+    )
+    by_conf = {row["tipo_configurazione"]: row for row in rows}
+    assert by_conf["Altro"]["potenza_mw"] == pytest.approx(12.0)
+    assert by_conf["Altro"]["capacita_mwh"] == pytest.approx(24.0)
+    assert by_conf["Altro"]["n_installazioni"] == 3
+    assert by_conf["Post-produzione"]["potenza_mw"] == pytest.approx(5.0)
+
+    reg_rows = run_mart(
+        STORAGE / "mart_storage_regione_fonte.sql",
+        columns=["anno", "regione", "fonte", "potenza_mw", "capacita_mwh", "n_installazioni"],
+        values=(
+            "(2024,'Lombardia','Solare',2.0,4.0,5),"
+            "(2024,'Lombardia','Solare',3.0,6.0,7),"
+            "(2024,'Piemonte','Idroelettrico pompaggio puro',100.0,200.0,1)"
+        ),
+    )
+    by_key = {(row["regione"], row["fonte"]): row for row in reg_rows}
+    assert by_key[("Lombardia", "Solare")]["potenza_mw"] == pytest.approx(5.0)
+    assert by_key[("Lombardia", "Solare")]["n_installazioni"] == 12
+    assert by_key[("Piemonte", "Idroelettrico pompaggio puro")]["capacita_mwh"] == pytest.approx(200.0)

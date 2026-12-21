@@ -66,8 +66,9 @@ mart:
   validate:
     table_rules:
       mart_costi_tecnologia:
-        required_columns: [tecnologia, capex_2024_usd_kw, cf_2023_pct, lcoe_2024_usd_kwh]
+        required_columns: [tecnologia, capex_2010_usd_kw, capex_2024_usd_kw, capex_per_mw_2024_usd, capex_var_pct, cf_2010_pct, cf_2023_pct, cf_var_pct, mwh_per_mw_anno, lcoe_2010_usd_kwh, lcoe_2024_usd_kwh, lcoe_var_pct]
         primary_key: [tecnologia]
+        not_null: [tecnologia, capex_2024_usd_kw, capex_per_mw_2024_usd, cf_2023_pct, mwh_per_mw_anno, lcoe_2024_usd_kwh]
         min_rows: 7
 
 validation:
