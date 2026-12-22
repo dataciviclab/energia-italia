@@ -38,8 +38,10 @@ Geotermoelettrico, Idrico, Termoelettrico + `Accumulo Stand Alone` dal 2023.
   `mart_serie_regione_fonte`).
 - `mart_serie_italia` — **nuovo** (serie/KPI): 25 righe, `produzione_totale_gwh_netta`,
   `rinnovabili_gwh`, `quota_rinnovabili_pct`, `termoelettrico_gwh`,
-  `quota_termoelettrico_pct`, `n_regioni`. 2024: 263.229,3 GWh netti,
-  rinnovabili 116.737,0 GWh (44,35%), termoelettrico 146.360,8 GWh (55,60%).
+  `quota_termoelettrico_pct`, `altro_gwh`, `quota_altro_pct`, `n_regioni`.
+  2024: 263.229,3 GWh netti, rinnovabili 116.737,0 GWh (44,35%),
+  termoelettrico 146.360,8 GWh (55,60%), altro/Accumulo Stand Alone 131,5 GWh
+  (0,05%): le tre quote sommano 100%.
 - `mart_composizione_fonte` — **nuovo** (composition/series per fonte): 127 righe
   (5 fonti/anno, +Accumulo Stand Alone nel 2023-2024), `produzione_gwh_netta`,
   `quota_nazionale_pct`, `ranking_fonte`.

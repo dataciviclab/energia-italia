@@ -16,10 +16,10 @@ abbassato da 1000 a 800 come floor anti-troncatura.
 
 ## Qualità dati — anomalie note nella fonte
 
-- **2009 Fotovoltaico Netta**: somma 88 MW su 107 righe (reale fine-2009 ~1.160 MW;
-  2008=432, 2010=3.470 coerenti). Valori rotti nel file Terna, non nel pipeline.
-  Valori fedeli alla fonte in clean; il compose `energia-incroci` li marca con
-  `cf_sospetto`.
+- **2009 Fotovoltaico Netta**: somma 88,1 MW su 107 righe, incoerente con
+  2008 (431,9 MW) e 2010 (3.469,9 MW), coerenti tra loro. Valori rotti nel file
+  Terna, non nel pipeline. Valori fedeli alla fonte in clean; il compose
+  `energia-incroci` li marca con `cf_sospetto`.
 
 ## Chiave e occorrenza
 
@@ -59,7 +59,10 @@ ignora se NULL.
   alla fonte (88,1 MW su 107 righe, vedi sopra) ed è marcata dai flag
   `anomalia_fonte` nei quattro mart. Denominatori: `mart_regioni_fonti_nette`
   usa il totale regionale; `mart_composizione_fonte` e `mart_ranking_regione`
-  usano il totale nazionale.
+  usano il totale nazionale. **Nota 2009**: il flag marca il valore anomalo
+  (FV) nelle viste per fonte e l'anno intero in serie/ranking, ma nel 2009 le
+  quote e i ranking delle altre fonti e di tutte le regioni risentono comunque
+  del totale che include il FV anomalo.
 - Regole: `not_null` su chiavi/quote dei nuovi mart e su chiavi del vecchio;
   `required_tables` aggiornato. Test: `tests/test_mart_semantica.py`.
 - DE: il loader `terna-fonti` legge ancora clean e filtra dal 2015; i nuovi mart

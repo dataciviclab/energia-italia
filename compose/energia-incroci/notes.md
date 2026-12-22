@@ -33,9 +33,12 @@ Range fisici plausibili per fonte (FV 3-25%, Eolico 8-45%, Idrico 3-60%,
 Geotermico 40-100%). Marca anomalie o valori fuori range della **fonte Terna**
 (valori fedeli in clean, non corretti); nel run 2026-12-21 sono segnalate 129
 righe su 1.347, concentrate negli anni iniziali (piccole potenze/valori bassi) e
-nel 2009 Fotovoltaico (capacità 88 MW, reale ~1.160: tutte le 20 righe regionali
-FV 2009 sono sospette). I dati 2017 correnti **non** presentano più le vecchie
-anomalie (FV 24.016,8 GWh, Eolico 17.565,3 GWh). Dettagli nei notes/README dei
+nel 2009 Fotovoltaico (capacità 88,1 MW contro 431,9 MW nel 2008 e 3.469,9 MW
+nel 2010: tutte le 20 righe regionali FV 2009 sono sospette). I dati 2017
+correnti **non** presentano più le vecchie anomalie (FV 24.016,8 GWh, Eolico
+17.565,3 GWh). Il capacity factor FV 2024 (~10,9%) resta dentro la soglia
+3-25% e non viene flaggato: confronta produzione netta esterna con potenza di
+tutti gli impianti, quindi va letto con cautela. Dettagli nei notes/README dei
 dataset support (`terna-elettricita-per-fonte`, `terna-capacita-rinnovabile`).
 
 ## Convenzioni

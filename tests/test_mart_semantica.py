@@ -54,6 +54,8 @@ def test_capacity_serie_italia_somma_nette_e_ignora_lorda() -> None:
     assert by_anno[2009]["potenza_totale_mw"] == pytest.approx(208.0)
     assert by_anno[2009]["anomalia_fonte"] is True
     assert "FV 2009" in by_anno[2009]["anomalia_fonte_motivo"]
+    assert "2008" in by_anno[2009]["anomalia_fonte_motivo"]
+    assert "2010" in by_anno[2009]["anomalia_fonte_motivo"]
 
 
 @pytest.mark.contract
@@ -70,6 +72,7 @@ def test_capacity_composizione_fonte_quote_e_ranking() -> None:
     row_2009 = {row["fonti"]: row for row in rows if row["anno"] == 2009}
     assert row_2009["Fotovoltaico"]["anomalia_fonte"] is True
     assert "FV 2009" in row_2009["Fotovoltaico"]["anomalia_fonte_motivo"]
+    assert "2008" in row_2009["Fotovoltaico"]["anomalia_fonte_motivo"]
     assert row_2009["Idrico"]["anomalia_fonte"] is False
     assert row_2009["Idrico"]["anomalia_fonte_motivo"] is None
 
@@ -102,6 +105,7 @@ def test_capacity_mart_regioni_fonti_nette_quote_regionali_e_flag() -> None:
     assert row_2009["quota_regionale_pct"] == pytest.approx(88 / 208 * 100, abs=0.01)
     assert row_2009["anomalia_fonte"] is True
     assert "FV 2009" in row_2009["anomalia_fonte_motivo"]
+    assert "2010" in row_2009["anomalia_fonte_motivo"]
     row_2009_idrico = by_key[(2009, "Lombardia", "Idrico")]
     assert row_2009_idrico["anomalia_fonte"] is False
     assert row_2009_idrico["anomalia_fonte_motivo"] is None
@@ -129,6 +133,8 @@ def test_elettricita_serie_italia_totali_e_rinnovabili() -> None:
     assert row["quota_rinnovabili_pct"] == pytest.approx(48.78)
     assert row["termoelettrico_gwh"] == pytest.approx(200.0)
     assert row["quota_termoelettrico_pct"] == pytest.approx(48.78)
+    assert row["altro_gwh"] == pytest.approx(10.0)  # Accumulo Stand Alone
+    assert row["quota_altro_pct"] == pytest.approx(2.44)
     assert row["n_regioni"] == 2
 
 

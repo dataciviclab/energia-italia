@@ -58,7 +58,7 @@ mart:
         not_null: [anno, regione]
         min_rows: 15
       mart_serie_italia:
-        required_columns: [anno, produzione_totale_gwh_netta, rinnovabili_gwh, quota_rinnovabili_pct, termoelettrico_gwh, quota_termoelettrico_pct, n_regioni]
+        required_columns: [anno, produzione_totale_gwh_netta, rinnovabili_gwh, quota_rinnovabili_pct, termoelettrico_gwh, quota_termoelettrico_pct, altro_gwh, quota_altro_pct, n_regioni]
         primary_key: [anno]
         not_null: [anno, produzione_totale_gwh_netta, rinnovabili_gwh, quota_rinnovabili_pct, n_regioni]
         min_rows: 1

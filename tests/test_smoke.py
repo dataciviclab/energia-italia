@@ -38,7 +38,8 @@ MART_CONTRACTS = {
             "min_rows": 20,
             "required_columns": [
                 "anno", "produzione_totale_gwh_netta", "rinnovabili_gwh",
-                "quota_rinnovabili_pct", "termoelettrico_gwh", "quota_termoelettrico_pct", "n_regioni",
+                "quota_rinnovabili_pct", "termoelettrico_gwh", "quota_termoelettrico_pct",
+                "altro_gwh", "quota_altro_pct", "n_regioni",
             ],
         },
         "mart_composizione_fonte": {

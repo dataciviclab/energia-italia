@@ -1,6 +1,8 @@
 -- Mart: composizione della capacità rinnovabile netta per anno e fonte
 -- Grano: anno × fonte. `quota_nazionale_pct` sul totale nazionale dell'anno.
--- `anomalia_fonte` marca la riga FV 2009 (88 MW nella fonte contro ~1.160 attesi).
+-- `anomalia_fonte` marca la riga FV 2009 (88,1 MW contro 431,9 MW nel 2008 e
+-- 3.469,9 MW nel 2010); nel 2009 quote e ranking delle altre fonti risentono
+-- comunque del totale che include il valore anomalo.
 WITH per_fonte AS (
     SELECT
         anno,
@@ -20,6 +22,6 @@ SELECT
     RANK() OVER (PARTITION BY anno ORDER BY potenza_mw DESC) AS ranking_fonte,
     COALESCE(anno = 2009 AND fonti = 'Fotovoltaico', FALSE) AS anomalia_fonte,
     CASE WHEN anno = 2009 AND fonti = 'Fotovoltaico'
-         THEN 'FV 2009: capacita netta 88 MW vs ~1.160 attesi (fonte)' END AS anomalia_fonte_motivo
+         THEN 'FV 2009: capacita netta 88,1 MW vs 431,9 MW (2008) e 3.469,9 MW (2010) nella fonte' END AS anomalia_fonte_motivo
 FROM per_fonte
 ORDER BY anno, ranking_fonte, fonti

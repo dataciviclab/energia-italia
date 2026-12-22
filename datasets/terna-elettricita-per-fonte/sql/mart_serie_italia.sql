@@ -24,6 +24,16 @@ SELECT
     ROUND(SUM(CASE WHEN fonte = 'Termoelettrico' THEN produzione_gwh_netta ELSE 0 END), 3) AS termoelettrico_gwh,
     ROUND(SUM(CASE WHEN fonte = 'Termoelettrico' THEN produzione_gwh_netta ELSE 0 END)
         / NULLIF(SUM(produzione_gwh_netta), 0) * 100, 2) AS quota_termoelettrico_pct,
+    -- Voce residua (es. Accumulo Stand Alone): rende esplicito il 100%.
+    ROUND(SUM(CASE WHEN COALESCE(fonte, '') NOT IN (
+        'Fotovoltaico', 'Eolico', 'Idrico', 'Geotermoelettrico', 'Bioenergie',
+        'Termoelettrico'
+    ) THEN produzione_gwh_netta ELSE 0 END), 3) AS altro_gwh,
+    ROUND(SUM(CASE WHEN COALESCE(fonte, '') NOT IN (
+        'Fotovoltaico', 'Eolico', 'Idrico', 'Geotermoelettrico', 'Bioenergie',
+        'Termoelettrico'
+    ) THEN produzione_gwh_netta ELSE 0 END)
+        / NULLIF(SUM(produzione_gwh_netta), 0) * 100, 2) AS quota_altro_pct,
     COUNT(DISTINCT CASE WHEN produzione_gwh_netta IS NOT NULL THEN regione END) AS n_regioni
 FROM netta
 GROUP BY anno

@@ -53,6 +53,10 @@ mart:
     - "mart_ranking_regione"
   validate:
     table_rules:
+      # 2009: il totale nazionale include il FV anomalo (88,1 MW vs 431,9 nel
+      # 2008 e 3.469,9 nel 2010). anomalia_fonte marca il valore anomalo (FV)
+      # nelle viste per fonte e l'anno intero in serie/ranking; quote e ranking
+      # delle altre fonti/regioni nel 2009 ne risentono comunque.
       mart_regioni_fonti_nette:
         # quota_fonte_pct = alias legacy di quota_regionale_pct (denominatore regionale).
         required_columns: [anno, regione, fonti, potenza_totale_mw, quota_fonte_pct, quota_regionale_pct, anomalia_fonte, anomalia_fonte_motivo]
