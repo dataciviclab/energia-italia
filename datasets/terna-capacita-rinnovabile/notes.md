@@ -35,20 +35,31 @@ Run completo `raw → clean → mart` del 2026-12-21 su 25 anni (2000-2024): cle
 (978 righe), valori NULL/duplicati della fonte: restano preservati e il SUM li
 ignora se NULL.
 
-- `mart_regioni_fonti_nette` — invariato (2.436 righe in 25 anni): grano anno ×
+- `mart_regioni_fonti_nette` (2.436 righe in 25 anni): grano anno ×
   regione × fonti, `potenza_totale_mw` (NULL per 2 celle nel 2024), `record_count`,
-  `quota_fonte_pct`, `ranking_capacity` (rank regionale ripetuto per fonte).
+  `quota_fonte_pct` (alias legacy, denominatore **regionale**),
+  `quota_regionale_pct` (nome esplicito, stesso valore), `ranking_capacity`
+  (rank regionale ripetuto per fonte), `anomalia_fonte` / `anomalia_fonte_motivo`
+  (TRUE solo per anno 2009 × Fotovoltaico).
 - `mart_serie_italia` — **nuovo** (serie/KPI): 25 righe (una per anno),
-  `potenza_totale_mw`, `n_fonti`; solo `tipo_capacita = 'Netta'`. 2024: 73.858,3 MW
-  (Fotovoltaico 37.002,1 MW = 50,10%).
+  `potenza_totale_mw`, `n_fonti`, `anomalia_fonte` / `anomalia_fonte_motivo`
+  (TRUE sull'anno 2009, perché la somma nazionale è influenzata dal FV);
+  solo `tipo_capacita = 'Netta'`. 2024: 73.858,3 MW (Fotovoltaico 37.002,1 MW =
+  50,10%).
 - `mart_composizione_fonte` — **nuovo** (composition/series per fonte): 125 righe
-  (5 fonti × 25 anni), `potenza_totale_mw`, `quota_fonte_pct`, `ranking_fonte`.
+  (5 fonti × 25 anni), `potenza_totale_mw`, `quota_nazionale_pct` (denominatore
+  **nazionale**), `ranking_fonte`, `anomalia_fonte` / `anomalia_fonte_motivo`
+  (TRUE per FV 2009).
 - `mart_ranking_regione` — **nuovo** (mappa/ranking): 500 righe (20 regioni × 25
-  anni), `potenza_totale_mw`, `quota_nazionale_pct`, `ranking_capacity`; 2024:
-  Lombardia 11.047 MW (14,96%), Puglia 7.181 MW (9,72%).
+  anni), `potenza_totale_mw`, `quota_nazionale_pct`, `ranking_capacity`,
+  `anomalia_fonte` / `anomalia_fonte_motivo` (TRUE per tutte le regioni nel 2009);
+  2024: Lombardia 11.047 MW (14,96%), Puglia 7.181 MW (9,72%).
 - Riconciliazioni: per tutti gli anni `mart_serie_italia` = somma clean Netta;
   quote per anno sommano 100%. L'anomalia 2009 Fotovoltaico Netta resta fedele
-  alla fonte (88,1 MW su 107 righe, vedi sopra).
+  alla fonte (88,1 MW su 107 righe, vedi sopra) ed è marcata dai flag
+  `anomalia_fonte` nei quattro mart. Denominatori: `mart_regioni_fonti_nette`
+  usa il totale regionale; `mart_composizione_fonte` e `mart_ranking_regione`
+  usano il totale nazionale.
 - Regole: `not_null` su chiavi/quote dei nuovi mart e su chiavi del vecchio;
   `required_tables` aggiornato. Test: `tests/test_mart_semantica.py`.
 - DE: il loader `terna-fonti` legge ancora clean e filtra dal 2015; i nuovi mart

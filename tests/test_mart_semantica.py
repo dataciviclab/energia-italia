@@ -35,7 +35,10 @@ CAP_VALUES = (
     "(2024,'Netta','Lombardia','Milano','Idrico',300,1),"
     "(2024,'Netta','Puglia','Bari','Fotovoltaico',500,1),"
     "(2024,'Lorda','Lombardia','Milano','Fotovoltaico',999,1),"
-    "(2023,'Netta','Lombardia','Milano','Fotovoltaico',50,1)"
+    "(2023,'Netta','Lombardia','Milano','Fotovoltaico',50,1),"
+    # 2009: Fotovoltaico Netta anomalo (88 MW) + Idrico normale
+    "(2009,'Netta','Lombardia','Milano','Fotovoltaico',88,1),"
+    "(2009,'Netta','Lombardia','Milano','Idrico',120,1)"
 )
 
 
@@ -45,7 +48,12 @@ def test_capacity_serie_italia_somma_nette_e_ignora_lorda() -> None:
     by_anno = {row["anno"]: row for row in rows}
     assert by_anno[2024]["potenza_totale_mw"] == pytest.approx(900.0)
     assert by_anno[2024]["n_fonti"] == 2
+    assert by_anno[2024]["anomalia_fonte"] is False
+    assert by_anno[2024]["anomalia_fonte_motivo"] is None
     assert by_anno[2023]["potenza_totale_mw"] == pytest.approx(50.0)
+    assert by_anno[2009]["potenza_totale_mw"] == pytest.approx(208.0)
+    assert by_anno[2009]["anomalia_fonte"] is True
+    assert "FV 2009" in by_anno[2009]["anomalia_fonte_motivo"]
 
 
 @pytest.mark.contract
@@ -53,11 +61,17 @@ def test_capacity_composizione_fonte_quote_e_ranking() -> None:
     rows = run_mart(CAPACITA / "mart_composizione_fonte.sql", CAP_COLUMNS, CAP_VALUES)
     row_2024 = {row["fonti"]: row for row in rows if row["anno"] == 2024}
     assert row_2024["Fotovoltaico"]["potenza_totale_mw"] == pytest.approx(600.0)
-    assert row_2024["Fotovoltaico"]["quota_fonte_pct"] == pytest.approx(66.67)
+    assert row_2024["Fotovoltaico"]["quota_nazionale_pct"] == pytest.approx(66.67)
     assert row_2024["Fotovoltaico"]["ranking_fonte"] == 1
-    assert row_2024["Idrico"]["quota_fonte_pct"] == pytest.approx(33.33)
+    assert row_2024["Fotovoltaico"]["anomalia_fonte"] is False
+    assert row_2024["Idrico"]["quota_nazionale_pct"] == pytest.approx(33.33)
     assert row_2024["Idrico"]["ranking_fonte"] == 2
-    assert sum(row["quota_fonte_pct"] for row in rows if row["anno"] == 2024) == pytest.approx(100.0)
+    assert sum(row["quota_nazionale_pct"] for row in rows if row["anno"] == 2024) == pytest.approx(100.0)
+    row_2009 = {row["fonti"]: row for row in rows if row["anno"] == 2009}
+    assert row_2009["Fotovoltaico"]["anomalia_fonte"] is True
+    assert "FV 2009" in row_2009["Fotovoltaico"]["anomalia_fonte_motivo"]
+    assert row_2009["Idrico"]["anomalia_fonte"] is False
+    assert row_2009["Idrico"]["anomalia_fonte_motivo"] is None
 
 
 @pytest.mark.contract
@@ -66,10 +80,31 @@ def test_capacity_ranking_regione_quote_e_rank() -> None:
     by_reg = {row["regione"]: row for row in rows if row["anno"] == 2024}
     assert by_reg["Puglia"]["potenza_totale_mw"] == pytest.approx(500.0)
     assert by_reg["Puglia"]["ranking_capacity"] == 1
+    assert by_reg["Puglia"]["anomalia_fonte"] is False
     assert by_reg["Lombardia"]["potenza_totale_mw"] == pytest.approx(400.0)
     assert by_reg["Lombardia"]["ranking_capacity"] == 2
     assert by_reg["Puglia"]["quota_nazionale_pct"] == pytest.approx(55.56)
     assert by_reg["Lombardia"]["quota_nazionale_pct"] == pytest.approx(44.44)
+    by_2009 = {row["regione"]: row for row in rows if row["anno"] == 2009}
+    assert all(row["anomalia_fonte"] is True for row in by_2009.values())
+    assert all("FV 2009" in row["anomalia_fonte_motivo"] for row in by_2009.values())
+
+
+@pytest.mark.contract
+def test_capacity_mart_regioni_fonti_nette_quote_regionali_e_flag() -> None:
+    rows = run_mart(CAPACITA / "mart.sql", CAP_COLUMNS, CAP_VALUES)
+    by_key = {(row["anno"], row["regione"], row["fonti"]): row for row in rows}
+    row_2024 = by_key[(2024, "Lombardia", "Fotovoltaico")]
+    assert row_2024["quota_fonte_pct"] == pytest.approx(25.0)
+    assert row_2024["quota_regionale_pct"] == pytest.approx(25.0)
+    assert row_2024["anomalia_fonte"] is False
+    row_2009 = by_key[(2009, "Lombardia", "Fotovoltaico")]
+    assert row_2009["quota_regionale_pct"] == pytest.approx(88 / 208 * 100, abs=0.01)
+    assert row_2009["anomalia_fonte"] is True
+    assert "FV 2009" in row_2009["anomalia_fonte_motivo"]
+    row_2009_idrico = by_key[(2009, "Lombardia", "Idrico")]
+    assert row_2009_idrico["anomalia_fonte"] is False
+    assert row_2009_idrico["anomalia_fonte_motivo"] is None
 
 
 FONTE_COLUMNS = ["anno", "tipo_produzione", "regione", "provincia", "fonte", "produzione_gwh", "occorrenza"]

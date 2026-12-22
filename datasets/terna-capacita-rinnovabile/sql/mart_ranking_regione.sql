@@ -1,6 +1,7 @@
 -- Mart: capacità rinnovabile netta per anno e regione (mappa/ranking)
 -- Grano: anno × regione. `quota_nazionale_pct` e `ranking_capacity` calcolati
 -- sul totale nazionale dell'anno; somma su fonti e province.
+-- `anomalia_fonte` marca l'anno 2009 (totale nazionale influenzato dal FV rotto).
 WITH per_regione AS (
     SELECT
         anno,
@@ -15,6 +16,9 @@ SELECT
     regione,
     ROUND(potenza_mw, 3) AS potenza_totale_mw,
     ROUND(potenza_mw / NULLIF(SUM(potenza_mw) OVER (PARTITION BY anno), 0) * 100, 2) AS quota_nazionale_pct,
-    RANK() OVER (PARTITION BY anno ORDER BY potenza_mw DESC) AS ranking_capacity
+    RANK() OVER (PARTITION BY anno ORDER BY potenza_mw DESC) AS ranking_capacity,
+    COALESCE(anno = 2009, FALSE) AS anomalia_fonte,
+    CASE WHEN anno = 2009
+         THEN 'FV 2009: capacita netta 88 MW vs ~1.160 attesi (fonte)' END AS anomalia_fonte_motivo
 FROM per_regione
 ORDER BY anno, ranking_capacity, regione

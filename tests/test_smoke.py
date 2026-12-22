@@ -153,19 +153,32 @@ MART_CONTRACTS = {
     "terna_capacita_rinnovabile": {
         "mart_regioni_fonti_nette": {
             "min_rows": 100,
-            "required_columns": ["anno", "regione", "fonti", "potenza_totale_mw"],
+            "required_columns": [
+                "anno", "regione", "fonti", "potenza_totale_mw",
+                "quota_fonte_pct", "quota_regionale_pct",
+                "anomalia_fonte", "anomalia_fonte_motivo",
+            ],
         },
         "mart_serie_italia": {
             "min_rows": 20,
-            "required_columns": ["anno", "potenza_totale_mw", "n_fonti"],
+            "required_columns": [
+                "anno", "potenza_totale_mw", "n_fonti",
+                "anomalia_fonte", "anomalia_fonte_motivo",
+            ],
         },
         "mart_composizione_fonte": {
             "min_rows": 100,
-            "required_columns": ["anno", "fonti", "potenza_totale_mw", "quota_fonte_pct", "ranking_fonte"],
+            "required_columns": [
+                "anno", "fonti", "potenza_totale_mw", "quota_nazionale_pct",
+                "ranking_fonte", "anomalia_fonte", "anomalia_fonte_motivo",
+            ],
         },
         "mart_ranking_regione": {
             "min_rows": 400,
-            "required_columns": ["anno", "regione", "potenza_totale_mw", "quota_nazionale_pct", "ranking_capacity"],
+            "required_columns": [
+                "anno", "regione", "potenza_totale_mw", "quota_nazionale_pct",
+                "ranking_capacity", "anomalia_fonte", "anomalia_fonte_motivo",
+            ],
         },
     },
 }
