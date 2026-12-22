@@ -2,7 +2,7 @@
   "schema_version": 2,
   "repo": "energia-italia",
   "source_repo": "dataciviclab/energia-italia",
-  "updated_at": "2026-12-21",
+  "updated_at": "2026-12-22",
   "gcs": {
     "clean": "year",
     "prefix": "energia_italia/"
@@ -71,7 +71,7 @@
         "energia_incroci__mart_flessibilita_nazionale"
       ],
       "last_run": {
-        "at": "2026-12-21T15:16:04.515240+00:00",
+        "at": "2026-12-22T12:24:23.730131+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -151,7 +151,7 @@
         "gme_pun_storico__mart_pun_annuale"
       ],
       "last_run": {
-        "at": "2026-12-21T14:46:02.372526+00:00",
+        "at": "2026-12-22T12:24:29.911938+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -233,7 +233,7 @@
         "irena_costi_tecnologia__mart_costi_tecnologia"
       ],
       "last_run": {
-        "at": "2026-12-21T14:43:51.699547+00:00",
+        "at": "2026-12-22T12:24:33.146171+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -280,7 +280,7 @@
         "irena_lcoe__mart_lcoe_tecnologia"
       ],
       "last_run": {
-        "at": "2026-12-21T14:43:52.137346+00:00",
+        "at": "2026-12-22T12:24:35.814363+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -370,7 +370,7 @@
         "terna_bilancio_elettrico__mart_confronto_ue"
       ],
       "last_run": {
-        "at": "2026-12-21T14:51:28.419941+00:00",
+        "at": "2026-12-22T12:24:42.251808+00:00",
         "year": 2023,
         "status": "SUCCESS"
       }
@@ -464,7 +464,7 @@
         "terna_capacita_rinnovabile__mart_ranking_regione"
       ],
       "last_run": {
-        "at": "2026-12-21T14:36:05.263293+00:00",
+        "at": "2026-12-22T12:25:52.327191+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -537,7 +537,7 @@
         "terna_copertura_domanda__mart_copertura_fonte_regione"
       ],
       "last_run": {
-        "at": "2026-12-21T14:51:58.497426+00:00",
+        "at": "2026-12-22T12:26:43.920145+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -633,8 +633,8 @@
         "terna_elettricita_per_fonte__mart_serie_regione_fonte"
       ],
       "last_run": {
-        "at": "2026-12-21T14:36:08.152428+00:00",
-        "year": 2022,
+        "at": "2026-12-22T12:27:54.834655+00:00",
+        "year": 2024,
         "status": "SUCCESS"
       }
     },
@@ -715,8 +715,8 @@
         "terna_elettricita_per_settore__mart_consumi_settore_provincia"
       ],
       "last_run": {
-        "at": "2026-12-21T14:47:30.251187+00:00",
-        "year": 2023,
+        "at": "2026-12-22T12:30:10.746581+00:00",
+        "year": 2024,
         "status": "SUCCESS"
       }
     },
@@ -798,7 +798,7 @@
         "terna_emissioni_co2__mart_emissioni_regione"
       ],
       "last_run": {
-        "at": "2026-12-21T14:37:43.380815+00:00",
+        "at": "2026-12-22T12:31:14.482974+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -868,8 +868,8 @@
         "terna_generation_oraria__mart_profilo_orario"
       ],
       "last_run": {
-        "at": "2026-12-21T14:51:18.090261+00:00",
-        "year": 2019,
+        "at": "2026-12-22T12:32:47.113347+00:00",
+        "year": 2025,
         "status": "SUCCESS"
       }
     },
@@ -960,7 +960,7 @@
         "terna_hydro_power__mart_idro_tipo_impianto"
       ],
       "last_run": {
-        "at": "2026-12-21T10:40:17.185963+00:00",
+        "at": "2026-12-22T12:34:11.043975+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -1042,8 +1042,8 @@
         "terna_load_oraria__mart_ore_alta_domanda"
       ],
       "last_run": {
-        "at": "2026-12-21T14:51:22.655338+00:00",
-        "year": 2023,
+        "at": "2026-12-22T12:43:24.777644+00:00",
+        "year": 2025,
         "status": "SUCCESS"
       }
     },
@@ -1138,7 +1138,7 @@
         "terna_storage_accumuli__mart_storage_configurazione"
       ],
       "last_run": {
-        "at": "2026-12-21T14:43:52.787480+00:00",
+        "at": "2026-12-22T12:44:10.629410+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
