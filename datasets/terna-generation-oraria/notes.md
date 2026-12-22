@@ -92,3 +92,17 @@ i due richiede questa consapevolezza.
 
 - 525.840 righe clean (2019–2025). La fonte ripete 36 timestamp per la stessa `fonte` (tutti doppi, 36 righe in più; 14 gruppi con valori identici, 22 con valori diversi), al cambio dell'ora legale.
 - `occorrenza` = `ROW_NUMBER()` su `[data_ora, fonte]`: identificativo tecnico di riga, non un ranking. PK `[data_ora, fonte, occorrenza]`, righe preservate.
+
+
+## Allineamento standard mart (2026-12-21)
+
+Clean → mart da raw locale 2026-12-21 (7 anni): clean 525.840 righe, nessun
+NULL; `mart_mix_annuale` 42 righe (6 fonti × 7 anni), `mart_mix_mensile` 504
+(6 × 12 × 7), `mart_profilo_orario` 1.008 (6 × 24 × 7), nessun NULL.
+Cross-check 2024 **parziale**: Wind 22,0 vs 22,3 TWh e Geothermal 5,3 vs 5,7
+coerenti; Hydro 51,6 vs 54,8 e Thermal 123,7 vs 152,1 differiscono per
+autoconsumo (ipotesi non verificata su fonte esterna); FV 27,6 vs 36,0 con
+`Self-consumption` 33 TWh. `mart_mix_annuale` tratta `Self-consumption` come
+fonte (12,5% nel 2024), quindi le sue quote non sono confrontabili con il
+44,35% di `terna_elettricita_per_fonte`. Aggiunti `not_null` su tutti i 3 mart
+(`required_columns` già complete); test `tests/test_mart_semantica.py`.

@@ -49,10 +49,12 @@ mart:
       mart_emissioni_combustibile:
         required_columns: [anno, combustibile, emissioni_mt, quota_pct]
         primary_key: [anno, combustibile]
+        not_null: [anno, combustibile, emissioni_mt]
         min_rows: 3
       mart_emissioni_regione:
         required_columns: [anno, regione, emissioni_mt]
         primary_key: [anno, regione]
+        not_null: [anno, regione, emissioni_mt]
         min_rows: 10
 
 validation:

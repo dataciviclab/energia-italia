@@ -46,4 +46,6 @@ source_id = "terna_opendata"
 markers = [
     "smoke: contratto mart su parquet locali (skip se assenti)",
     "dashboard: sintassi e compilazione delle pagine Streamlit",
+    "contract: contratto dei mart su fixture",
+    "regression: regressione su logica dei mart",
 ]

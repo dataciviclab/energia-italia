@@ -1,6 +1,7 @@
 -- mart_mix_annuale.sql
 -- Energia annua per fonte (GW * passo orario) e quota sul totale.
--- Cross-check possibile con `terna_elettricita_per_fonte` (annuale).
+-- Self-consumption e' una voce della fonte, non una fonte rinnovabile: le quote
+-- non sono confrontabili con `terna_elettricita_per_fonte` (annuale).
 
 select
     anno,

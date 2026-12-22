@@ -48,3 +48,12 @@ leggere il divario tra benchmark globale e parco italiano.
 
 - 7 righe (7 tecnologie), nessun NULL.
 - Chiave naturale: `[tecnologia]`, verificata unica (0 duplicati).
+
+
+## Allineamento standard mart (2026-12-21)
+
+Run clean → mart da raw locale del 2026-12-21: clean 7 righe (7 tecnologie,
+0 NULL), mart 7 righe. `mart_costi_tecnologia`: `capex_per_mw_2024_usd` =
+capex 2024 × 1000; `mwh_per_mw_anno` = CF 2023% × 8760. Riconciliazione con
+clean verificata; regole `not_null` su chiave/derivati e `required_columns`
+complete. Test: `tests/test_mart_semantica.py`.

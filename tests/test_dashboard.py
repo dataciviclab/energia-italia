@@ -20,7 +20,7 @@ class TestDashboardSyntax:
 
     @pytest.mark.parametrize("page", sorted(PAGES_DIR.glob("*.py")))
     def test_page_valid_python(self, page: Path):
-        source = page.read_text()
+        source = page.read_text(encoding="utf-8")
         try:
             ast.parse(source)
         except SyntaxError as e:
@@ -30,7 +30,7 @@ class TestDashboardSyntax:
         app = DASHBOARD_DIR / "app.py"
         if not app.exists():
             pytest.skip("app.py not found")
-        source = app.read_text()
+        source = app.read_text(encoding="utf-8")
         try:
             ast.parse(source)
         except SyntaxError as e:
@@ -40,7 +40,7 @@ class TestDashboardSyntax:
         sources = DASHBOARD_DIR / "sources.py"
         if not sources.exists():
             pytest.skip("sources.py not found")
-        source = sources.read_text()
+        source = sources.read_text(encoding="utf-8")
         try:
             ast.parse(source)
         except SyntaxError as e:

@@ -49,12 +49,14 @@ mart:
   validate:
     table_rules:
       mart_pun_mensile:
-        required_columns: [anno, mese, pun_eur_kwh, psv_eur_smc, yoy_pct, ma3]
+        required_columns: [anno, mese, pun_eur_kwh, psv_eur_smc, pe_eur_kwh, yoy_pct, ma3]
         primary_key: [anno, mese]
+        not_null: [anno, mese, pun_eur_kwh, psv_eur_smc, pe_eur_kwh, ma3]
         min_rows: 50
       mart_pun_annuale:
-        required_columns: [anno, pun_medio_kwh, psv_medio_smc, pun_min_kwh, pun_max_kwh]
+        required_columns: [anno, pun_medio_kwh, psv_medio_smc, pe_medio_kwh, pun_min_kwh, pun_max_kwh, psv_min_smc, psv_max_smc, mesi]
         primary_key: [anno]
+        not_null: [anno, pun_medio_kwh, psv_medio_smc, pe_medio_kwh, pun_min_kwh, pun_max_kwh, psv_min_smc, psv_max_smc, mesi]
         min_rows: 5
 
 validation:

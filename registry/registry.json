@@ -71,7 +71,7 @@
         "energia_incroci__mart_flessibilita_nazionale"
       ],
       "last_run": {
-        "at": "2026-12-02T01:11:09.618952+00:00",
+        "at": "2026-12-21T15:16:04.515240+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -151,7 +151,7 @@
         "gme_pun_storico__mart_pun_annuale"
       ],
       "last_run": {
-        "at": "2026-12-19T21:13:25.517353+00:00",
+        "at": "2026-12-21T14:46:02.372526+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -233,7 +233,7 @@
         "irena_costi_tecnologia__mart_costi_tecnologia"
       ],
       "last_run": {
-        "at": "2026-12-21T10:34:08.782912+00:00",
+        "at": "2026-12-21T14:43:51.699547+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -280,7 +280,7 @@
         "irena_lcoe__mart_lcoe_tecnologia"
       ],
       "last_run": {
-        "at": "2026-12-21T10:34:11.043271+00:00",
+        "at": "2026-12-21T14:43:52.137346+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -370,7 +370,7 @@
         "terna_bilancio_elettrico__mart_confronto_ue"
       ],
       "last_run": {
-        "at": "2026-12-19T21:13:37.122570+00:00",
+        "at": "2026-12-21T14:51:28.419941+00:00",
         "year": 2023,
         "status": "SUCCESS"
       }
@@ -458,10 +458,13 @@
         }
       ],
       "mart_refs": [
-        "terna_capacita_rinnovabile__mart_regioni_fonti_nette"
+        "terna_capacita_rinnovabile__mart_regioni_fonti_nette",
+        "terna_capacita_rinnovabile__mart_serie_italia",
+        "terna_capacita_rinnovabile__mart_composizione_fonte",
+        "terna_capacita_rinnovabile__mart_ranking_regione"
       ],
       "last_run": {
-        "at": "2026-12-21T10:35:05.491207+00:00",
+        "at": "2026-12-21T14:36:05.263293+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -534,7 +537,7 @@
         "terna_copertura_domanda__mart_copertura_fonte_regione"
       ],
       "last_run": {
-        "at": "2026-12-19T21:15:13.406404+00:00",
+        "at": "2026-12-21T14:51:58.497426+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -624,11 +627,14 @@
         }
       ],
       "mart_refs": [
-        "terna_elettricita_per_fonte__mart_mix_regioni"
+        "terna_elettricita_per_fonte__mart_mix_regioni",
+        "terna_elettricita_per_fonte__mart_serie_italia",
+        "terna_elettricita_per_fonte__mart_composizione_fonte",
+        "terna_elettricita_per_fonte__mart_serie_regione_fonte"
       ],
       "last_run": {
-        "at": "2026-12-21T10:35:57.703989+00:00",
-        "year": 2024,
+        "at": "2026-12-21T14:36:08.152428+00:00",
+        "year": 2022,
         "status": "SUCCESS"
       }
     },
@@ -709,8 +715,8 @@
         "terna_elettricita_per_settore__mart_consumi_settore_provincia"
       ],
       "last_run": {
-        "at": "2026-12-21T10:38:10.774667+00:00",
-        "year": 2024,
+        "at": "2026-12-21T14:47:30.251187+00:00",
+        "year": 2023,
         "status": "SUCCESS"
       }
     },
@@ -792,8 +798,8 @@
         "terna_emissioni_co2__mart_emissioni_regione"
       ],
       "last_run": {
-        "at": "2026-12-19T21:19:47.233498+00:00",
-        "year": 2023,
+        "at": "2026-12-21T14:37:43.380815+00:00",
+        "year": 2024,
         "status": "SUCCESS"
       }
     },
@@ -862,8 +868,8 @@
         "terna_generation_oraria__mart_profilo_orario"
       ],
       "last_run": {
-        "at": "2026-12-21T10:39:23.267078+00:00",
-        "year": 2025,
+        "at": "2026-12-21T14:51:18.090261+00:00",
+        "year": 2019,
         "status": "SUCCESS"
       }
     },
@@ -1036,8 +1042,8 @@
         "terna_load_oraria__mart_ore_alta_domanda"
       ],
       "last_run": {
-        "at": "2026-12-21T10:45:28.068354+00:00",
-        "year": 2025,
+        "at": "2026-12-21T14:51:22.655338+00:00",
+        "year": 2023,
         "status": "SUCCESS"
       }
     },
@@ -1132,7 +1138,7 @@
         "terna_storage_accumuli__mart_storage_configurazione"
       ],
       "last_run": {
-        "at": "2026-12-21T10:45:57.982671+00:00",
+        "at": "2026-12-21T14:43:52.787480+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -1245,6 +1251,26 @@
       ]
     },
     {
+      "slug": "terna_capacita_rinnovabile__mart_composizione_fonte",
+      "dataset": "terna_capacita_rinnovabile",
+      "table": "mart_composizione_fonte",
+      "layout": "glob",
+      "primary_key": [
+        "anno",
+        "fonti"
+      ]
+    },
+    {
+      "slug": "terna_capacita_rinnovabile__mart_ranking_regione",
+      "dataset": "terna_capacita_rinnovabile",
+      "table": "mart_ranking_regione",
+      "layout": "glob",
+      "primary_key": [
+        "anno",
+        "regione"
+      ]
+    },
+    {
       "slug": "terna_capacita_rinnovabile__mart_regioni_fonti_nette",
       "dataset": "terna_capacita_rinnovabile",
       "table": "mart_regioni_fonti_nette",
@@ -1253,6 +1279,15 @@
         "anno",
         "regione",
         "fonti"
+      ]
+    },
+    {
+      "slug": "terna_capacita_rinnovabile__mart_serie_italia",
+      "dataset": "terna_capacita_rinnovabile",
+      "table": "mart_serie_italia",
+      "layout": "glob",
+      "primary_key": [
+        "anno"
       ]
     },
     {
@@ -1277,6 +1312,16 @@
       ]
     },
     {
+      "slug": "terna_elettricita_per_fonte__mart_composizione_fonte",
+      "dataset": "terna_elettricita_per_fonte",
+      "table": "mart_composizione_fonte",
+      "layout": "glob",
+      "primary_key": [
+        "anno",
+        "fonte"
+      ]
+    },
+    {
       "slug": "terna_elettricita_per_fonte__mart_mix_regioni",
       "dataset": "terna_elettricita_per_fonte",
       "table": "mart_mix_regioni",
@@ -1284,6 +1329,26 @@
       "primary_key": [
         "anno",
         "regione"
+      ]
+    },
+    {
+      "slug": "terna_elettricita_per_fonte__mart_serie_italia",
+      "dataset": "terna_elettricita_per_fonte",
+      "table": "mart_serie_italia",
+      "layout": "glob",
+      "primary_key": [
+        "anno"
+      ]
+    },
+    {
+      "slug": "terna_elettricita_per_fonte__mart_serie_regione_fonte",
+      "dataset": "terna_elettricita_per_fonte",
+      "table": "mart_serie_regione_fonte",
+      "layout": "glob",
+      "primary_key": [
+        "anno",
+        "regione",
+        "fonte"
       ]
     },
     {

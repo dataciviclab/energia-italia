@@ -49,10 +49,13 @@ mart:
       mart_copertura_fonte_nazionale:
         required_columns: [anno, fonte, copertura_gwh, quota_pct]
         primary_key: [anno, fonte]
+        # copertura_gwh/quota_pct NULL per 2 righe (fonti senza valore nel 2020-21)
+        not_null: [anno, fonte]
         min_rows: 5
       mart_copertura_fonte_regione:
         required_columns: [anno, regione, fonte, copertura_gwh]
         primary_key: [anno, regione, fonte]
+        not_null: [anno, regione, fonte]
         min_rows: 100
 
 validation:

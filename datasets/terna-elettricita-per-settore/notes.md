@@ -23,3 +23,20 @@
 
 - 10.698 righe clean (2000–2024). Il clean aggrega con `SUM GROUP BY anno, regione, provincia, settore`.
 - Chiave naturale: `[anno, regione, provincia, settore]`, verificata unica (0 duplicati, 0 NULL).
+
+## Allineamento standard mart (2026-12-21)
+
+Clean → mart da raw locale 2026-12-21 (25 anni): clean 10.698 righe, 20 regioni
+canoniche, 4 settori, 111 province distinte nel periodo (107 nel 2024; alcune
+province storiche/soppresse). **Fix clean etichette**: `Valle d'Aosta` 2000-2020
+e `Valle D'Aosta` 2021-2024 ora unificate in `Valle d'Aosta`; `ForlÃ¬-Cesena`
+(mojibake degli anni vecchi) → `Forlì-Cesena`. Senza fix la regione si divideva in
+2 varianti e le province erano 112.
+
+- `mart_consumi_settore_provincia` — 2.000 righe (80/anno = 20 regioni × 4
+  settori), chiave `[anno, regione, settore]`, `consumo_gwh` (somma province).
+  **Nota naming**: il nome storico contiene `provincia` ma il grano è regionale;
+  il dettaglio provinciale resta nel clean. Totale 2000-2024: 7.371.496,8 GWh,
+  uguale al clean per tutti gli anni.
+- Regole: `not_null` su tutte le colonne del mart; `required_columns` invariate.
+  Test: `tests/test_clean_settore.py`, `tests/test_mart_semantica.py`.

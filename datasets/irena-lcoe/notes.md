@@ -63,3 +63,13 @@ dataset (`irena-costi-tecnologia`) per completare il quadro ROI.
 
 - 104 righe (7 tecnologie × 15 anni, Geothermal 2011 assente nella fonte), nessun NULL.
 - Chiave naturale: `[tecnologia, anno]`, verificata unica (0 duplicati).
+
+
+## Allineamento standard mart (2026-12-21)
+
+Run clean → mart da raw locale del 2026-12-21: clean 104 righe, 7 tecnologie
+(Geothermal 14 anni, 2011 assente), nessun NULL; `mart_lcoe_tecnologia` 104
+righe, `variazione_vs_2010_pct` e `rank_costo` per anno senza NULL. 2024:
+Onshore wind LCOE 0,0341 USD/kWh (rank 1, -69,8% vs 2010), Solar PV 0,0426
+(rank 2, -89,8%), CSP 0,0918 (rank 7). Regole: `required_columns` estese con
+`rank_costo`, `not_null` su tutte le colonne. Test: `tests/test_mart_semantica.py`.

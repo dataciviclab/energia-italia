@@ -73,10 +73,12 @@ mart:
       mart_storage_regione_fonte:
         required_columns: [anno, regione, fonte, potenza_mw, capacita_mwh, n_installazioni]
         primary_key: [anno, regione, fonte]
+        not_null: [anno, regione, fonte, potenza_mw, capacita_mwh, n_installazioni]
         min_rows: 15
       mart_storage_configurazione:
         required_columns: [anno, tipo_configurazione, potenza_mw, capacita_mwh, n_installazioni]
         primary_key: [anno, tipo_configurazione]
+        not_null: [anno, tipo_configurazione, potenza_mw, capacita_mwh, n_installazioni]
         min_rows: 3
 
 validation:

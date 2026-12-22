@@ -52,18 +52,24 @@ mart:
       mart_capacity_factor:
         required_columns: [anno, regione, fonte, produzione_gwh, potenza_mw, capacity_factor_pct, cf_sospetto]
         primary_key: [anno, regione, fonte]
+        not_null: [anno, regione, fonte, produzione_gwh, potenza_mw, capacity_factor_pct, cf_sospetto]
         min_rows: 500
       mart_intensita_regionale:
         required_columns: [anno, regione, emissioni_mt, copertura_locale_gwh, intensita_g_kwh, quota_rinnovabili_pct]
         primary_key: [anno, regione]
+        not_null: [anno, regione, emissioni_mt, copertura_locale_gwh, intensita_g_kwh, quota_rinnovabili_pct]
         min_rows: 100
       mart_flessibilita_regione:
-        required_columns: [anno, regione, accumulo_mw, accumulo_mwh, vre_mw, quota_idro_serbatoio_pct]
+        required_columns: [anno, regione, accumulo_mw, accumulo_mwh, n_installazioni, vre_mw, vre_twh, idro_serbatoio_twh, idro_bacino_twh, idro_fluente_twh, mwh_accumulo_per_mw_vre, ore_accumulo, quota_idro_serbatoio_pct]
         primary_key: [anno, regione]
+        # idro_bacino_twh e quota_idro_serbatoio_pct NULL per 2 regioni senza bacino/idro
+        not_null: [anno, regione, accumulo_mw, accumulo_mwh, n_installazioni, vre_mw, vre_twh, mwh_accumulo_per_mw_vre, ore_accumulo]
         min_rows: 20
       mart_flessibilita_nazionale:
-        required_columns: [anno, vre_gw, vre_twh, idro_serbatoio_twh, idro_fluente_twh]
+        required_columns: [anno, vre_gw, vre_twh, idro_serbatoio_twh, idro_bacino_twh, idro_fluente_twh, accumulo_gw, accumulo_gwh, quota_idro_serbatoio_pct]
         primary_key: [anno]
+        # accumuli disponibili solo dal 2024: accumulo_gw/accumulo_gwh NULL nel 2000-2023
+        not_null: [anno, vre_gw, vre_twh, idro_serbatoio_twh, idro_bacino_twh, idro_fluente_twh, quota_idro_serbatoio_pct]
         min_rows: 20
 
 validation:
