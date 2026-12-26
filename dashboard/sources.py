@@ -10,9 +10,6 @@ import streamlit as st
 from lab_connectors.duckdb.queries import (
     load_mart_table as _load_mart_table,
 )
-from lab_connectors.duckdb.queries import (
-    query_clean as _query_clean,
-)
 
 PREFIX = "energia_italia/"
 YEARS = list(range(2000, 2027))
@@ -22,11 +19,6 @@ COPERTURA_YEARS = list(range(2005, 2025))
 ENERGIA_YEARS = list(range(2000, 2025))
 # Bilancio internazionale: solo 2022-2023 (consolidamento annuale Terna)
 CONFRONTO_YEARS = [2022, 2023]
-
-
-def _q(slug: str, sql: str, year: int = 2026):
-    """Query su clean layer per un dataset specifico."""
-    return _query_clean(slug, sql, [year], prefix=PREFIX)
 
 
 def _concat_years_mart(slug: str, table: str, years: list[int]) -> pd.DataFrame:
@@ -197,7 +189,3 @@ def load_generazione_profilo(year: int = 2025):
     )
 
 
-@st.cache_data(ttl=3600, show_spinner=False)
-def query(sql: str, years: tuple[int, ...] = tuple(YEARS)):
-    """Query SQL generica sul clean layer."""
-    return _query_clean("terna_copertura_domanda", sql, list(years), prefix=PREFIX)
