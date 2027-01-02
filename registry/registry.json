@@ -2,7 +2,7 @@
   "schema_version": 2,
   "repo": "energia-italia",
   "source_repo": "dataciviclab/energia-italia",
-  "updated_at": "2027-01-01",
+  "updated_at": "2027-01-02",
   "gcs": {
     "clean": "year",
     "prefix": "energia_italia/"
@@ -461,10 +461,11 @@
         "terna_capacita_rinnovabile__mart_regioni_fonti_nette",
         "terna_capacita_rinnovabile__mart_serie_italia",
         "terna_capacita_rinnovabile__mart_composizione_fonte",
-        "terna_capacita_rinnovabile__mart_ranking_regione"
+        "terna_capacita_rinnovabile__mart_ranking_regione",
+        "terna_capacita_rinnovabile__mart_province_fonti_nette"
       ],
       "last_run": {
-        "at": "2027-01-01T18:15:40.172176+00:00",
+        "at": "2027-01-02T10:46:26.242186+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -630,10 +631,11 @@
         "terna_elettricita_per_fonte__mart_mix_regioni",
         "terna_elettricita_per_fonte__mart_serie_italia",
         "terna_elettricita_per_fonte__mart_composizione_fonte",
-        "terna_elettricita_per_fonte__mart_serie_regione_fonte"
+        "terna_elettricita_per_fonte__mart_serie_regione_fonte",
+        "terna_elettricita_per_fonte__mart_mix_province"
       ],
       "last_run": {
-        "at": "2027-01-01T18:17:43.626402+00:00",
+        "at": "2027-01-02T10:47:43.887145+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -712,10 +714,11 @@
         }
       ],
       "mart_refs": [
-        "terna_elettricita_per_settore__mart_consumi_settore_provincia"
+        "terna_elettricita_per_settore__mart_consumi_settore_provincia",
+        "terna_elettricita_per_settore__mart_consumi_province_settore"
       ],
       "last_run": {
-        "at": "2027-01-01T18:20:28.683237+00:00",
+        "at": "2027-01-02T10:50:43.085050+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -1261,6 +1264,18 @@
       ]
     },
     {
+      "slug": "terna_capacita_rinnovabile__mart_province_fonti_nette",
+      "dataset": "terna_capacita_rinnovabile",
+      "table": "mart_province_fonti_nette",
+      "layout": "glob",
+      "primary_key": [
+        "anno",
+        "regione",
+        "provincia",
+        "fonti"
+      ]
+    },
+    {
       "slug": "terna_capacita_rinnovabile__mart_ranking_regione",
       "dataset": "terna_capacita_rinnovabile",
       "table": "mart_ranking_regione",
@@ -1322,6 +1337,17 @@
       ]
     },
     {
+      "slug": "terna_elettricita_per_fonte__mart_mix_province",
+      "dataset": "terna_elettricita_per_fonte",
+      "table": "mart_mix_province",
+      "layout": "glob",
+      "primary_key": [
+        "anno",
+        "regione",
+        "provincia"
+      ]
+    },
+    {
       "slug": "terna_elettricita_per_fonte__mart_mix_regioni",
       "dataset": "terna_elettricita_per_fonte",
       "table": "mart_mix_regioni",
@@ -1349,6 +1375,18 @@
         "anno",
         "regione",
         "fonte"
+      ]
+    },
+    {
+      "slug": "terna_elettricita_per_settore__mart_consumi_province_settore",
+      "dataset": "terna_elettricita_per_settore",
+      "table": "mart_consumi_province_settore",
+      "layout": "glob",
+      "primary_key": [
+        "anno",
+        "regione",
+        "provincia",
+        "settore"
       ]
     },
     {
