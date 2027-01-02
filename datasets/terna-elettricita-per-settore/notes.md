@@ -44,6 +44,9 @@ e `Valle D'Aosta` 2021-2024 ora unificate in `Valle d'Aosta`; `ForlÃ¬-Cesena`
   `consumo_gwh`; 111 province distinte nel periodo. Province alla granularità
   della fonte: `Bolzano/Bozen` (con slash) e `Trento` sono separate. Regole:
   `not_null` su tutte le colonne del mart; `primary_key [anno, regione,
-  provincia, settore]`; `min_rows` 50.
+  provincia, settore]`; `min_rows` 400 (minimo 412 righe/anno).
 - Regole: `not_null` su tutte le colonne del mart; `required_columns` invariate.
   Test: `tests/test_clean_settore.py`, `tests/test_mart_semantica.py`.
+- **Mappe DE**: i mart provinciali hanno solo il nome provincia; prima
+  dell'uso servono codici territoriali ufficiali e verifica compatibilità con i
+  confini ISTAT 2025 (PR successiva).

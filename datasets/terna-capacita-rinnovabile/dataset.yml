@@ -82,10 +82,10 @@ mart:
         not_null: [anno, regione, potenza_totale_mw, quota_nazionale_pct, ranking_capacity, anomalia_fonte]
         min_rows: 15
       mart_province_fonti_nette:
-        required_columns: [anno, regione, provincia, fonti, potenza_totale_mw, quota_fonte_pct, quota_provincia_pct, anomalia_fonte, anomalia_fonte_motivo, ranking_capacity]
+        required_columns: [anno, regione, provincia, fonti, potenza_totale_mw, quota_provincia_pct, anomalia_fonte, anomalia_fonte_motivo, ranking_capacity]
         primary_key: [anno, regione, provincia, fonti]
         not_null: [anno, regione, provincia, fonti, anomalia_fonte]
-        min_rows: 50
+        min_rows: 400
 
 validation:
   fail_on_error: true

@@ -26,6 +26,7 @@ abbassato da 1000 a 800 come floor anti-troncatura.
 - 25.087 righe clean (2000–2024). La fonte ripete 435 combinazioni `[anno, tipo_capacita, regione, provincia, fonti]` (327 doppie, 108 triple; 136 con `potenza_mw` identica, 299 con due valori distinti).
 - `occorrenza` = `ROW_NUMBER()` su quelle dimensioni: identificativo tecnico di riga, non un ranking. PK `[anno, tipo_capacita, regione, provincia, fonti, occorrenza]`, righe preservate.
 - `potenza_mw` è `NULL` per combinazioni senza capacità dichiarata (non zero implicito).
+- **Normalizzazione nomi (review PR #47)**: regione `Valle D'Aosta` → `Valle d'Aosta` (come produzione e consumi); provincia `Olbia0tempio` (Netta 2007-2016) → `Olbia-Tempio` e `Verbano0cusio0ossola` (Netta 2000-2009) → `Verbano-Cusio-Ossola`. Righe preservate, 111 province canoniche distinte.
 
 ## Allineamento standard mart (2026-12-21)
 
@@ -56,13 +57,16 @@ ignora se NULL.
   2024: Lombardia 11.047 MW (14,96%), Puglia 7.181 MW (9,72%).
 - `mart_province_fonti_nette` — **nuovo** (mappa provinciale): 12.272 righe,
   grano `[anno, regione, provincia, fonti]` come `mart_regioni_fonti_nette`, con
-  `potenza_totale_mw`, `record_count`, `quota_fonte_pct` / `quota_provincia_pct`
-  (stesso valore, denominatore provinciale), `ranking_capacity` (rank
-  provinciale per anno) e `anomalia_fonte` / `anomalia_fonte_motivo` (stessa
-  regola 2009 FV). Province alla granularità della fonte: `Bolzano/Bozen` (con
-  slash) e `Trento` sono separate. Regole: `not_null` su `anno, regione,
-  provincia, fonti, anomalia_fonte`; `primary_key [anno, regione, provincia,
-  fonti]`; `min_rows` 50.
+  `potenza_totale_mw`, `record_count`, `quota_provincia_pct` (denominatore
+  provinciale), `ranking_capacity` (rank della provincia nell'anno, calcolato
+  in `totali` sul totale provinciale) e `anomalia_fonte` /
+  `anomalia_fonte_motivo` (stessa regola 2009 FV). 3.706 righe su 12.272
+  (30,2%) hanno `potenza_totale_mw` NULL e `quota_provincia_pct` NULL:
+  capacità non dichiarata dalla fonte, non zero. Province alla granularità
+  della fonte: `Bolzano/Bozen` (con slash) e `Trento` sono separate. Regole:
+  `not_null` su `anno, regione, provincia, fonti, anomalia_fonte`;
+  `primary_key [anno, regione, provincia, fonti]`; `min_rows` 400 (minimo 416
+  righe/anno).
 - Riconciliazioni: per tutti gli anni `mart_serie_italia` = somma clean Netta;
   quote per anno sommano 100%. L'anomalia 2009 Fotovoltaico Netta resta fedele
   alla fonte (88,1 MW su 107 righe, vedi sopra) ed è marcata dai flag
@@ -72,7 +76,11 @@ ignora se NULL.
   (FV) nelle viste per fonte e l'anno intero in serie/ranking, ma nel 2009 le
   quote e i ranking delle altre fonti e di tutte le regioni risentono comunque
   del totale che include il FV anomalo.
-- Regole: `not_null` su chiavi/quote dei nuovi mart e su chiavi del vecchio;
-  `required_tables` aggiornato. Test: `tests/test_mart_semantica.py`.
+- Regole: `not_null` su chiavi/colonne non nullable dei nuovi mart e su chiavi
+  del vecchio; `required_tables` aggiornato. Test: `tests/test_mart_semantica.py`,
+  `tests/test_clean_capacita.py`.
 - DE: il loader `terna-fonti` legge ancora clean e filtra dal 2015; i nuovi mart
   coprono 2000-2024 (il filtro editoriale resta nel loader/pagina).
+  **Mappe DE**: i mart provinciali hanno solo il nome provincia; prima
+  dell'uso servono codici territoriali ufficiali e verifica compatibilità con i
+  confini ISTAT 2025 (PR successiva).

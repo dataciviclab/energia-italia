@@ -51,9 +51,13 @@ Geotermoelettrico, Idrico, Termoelettrico + `Accumulo Stand Alone` dal 2023.
   (25 anni; 103-110 province per anno), `[anno, regione, provincia]` con
   `totale_provincia_gwh_netta`, `rinnovabili_gwh`, `quota_rinnovabili_pct`,
   `ranking_rinnovabili`, `classificazione` (stesse soglie di `mart_mix_regioni`).
-  Province alla granularità della fonte: `Bolzano/Bozen` (con slash) e `Trento`
-  sono separate. Regole: `not_null` su `anno, regione, provincia,
-  quota_rinnovabili_pct`; `primary_key [anno, regione, provincia]`.
+  Se il totale netto della provincia è 0, `quota_rinnovabili_pct` e
+  `classificazione` restano NULL. Province alla granularità della fonte:
+  `Bolzano/Bozen` (con slash) e `Trento` sono separate. Regole: `not_null` su
+  `anno, regione, provincia`; `primary_key [anno, regione, provincia]`;
+  `min_rows` 100 (minimo 103 province/anno). Verifica 2000-2024: 0 quote nulle
+  negli output del toolkit. I nomi geografici del clean sono già canonici
+  (20 regioni, 111 province, come i consumi).
 - Riconciliazioni: per tutti gli anni `mart_serie_italia` = `mart_mix_regioni` =
   somma clean Netta; quote per anno e per regione sommano 100%.
 - Dati 2017: nessuna anomalia nei dati correnti (Eolico 17.565,3 GWh su 93
@@ -61,3 +65,6 @@ Geotermoelettrico, Idrico, Termoelettrico + `Accumulo Stand Alone` dal 2023.
   esclude ancora il 2017: da rivedere lato Explorer quando si migra il loader.
 - Regole: `not_null` su chiavi dei nuovi mart e `required_columns` estese;
   `required_tables` aggiornato. Test: `tests/test_mart_semantica.py`.
+- **Mappe DE**: i mart provinciali hanno solo il nome provincia; prima
+  dell'uso servono codici territoriali ufficiali e verifica compatibilità con i
+  confini ISTAT 2025 (PR successiva).

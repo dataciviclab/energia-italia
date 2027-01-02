@@ -55,7 +55,7 @@ mart:
         required_columns: [anno, regione, provincia, settore, consumo_gwh]
         primary_key: [anno, regione, provincia, settore]
         not_null: [anno, regione, provincia, settore, consumo_gwh]
-        min_rows: 50
+        min_rows: 400
 
 validation:
   fail_on_error: true

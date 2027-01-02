@@ -29,24 +29,35 @@ rinnovabili_provincia AS (
     FROM netta n
     JOIN fonti_rinnovabili f ON n.fonte = f.fonte
     GROUP BY n.anno, n.regione, n.provincia
+),
+per_provincia AS (
+    SELECT
+        t.anno,
+        t.regione,
+        t.provincia,
+        t.totale_provincia_gwh_netta,
+        COALESCE(r.rinnovabili_gwh, 0) AS rinnovabili_gwh,
+        COALESCE(r.rinnovabili_gwh, 0) / NULLIF(t.totale_provincia_gwh_netta, 0) AS frazione_rinnovabili
+    FROM totali_provincia t
+    LEFT JOIN rinnovabili_provincia r USING (anno, regione, provincia)
 )
 SELECT
-    t.anno,
-    t.regione,
-    t.provincia,
-    ROUND(t.totale_provincia_gwh_netta, 6) AS totale_provincia_gwh_netta,
-    ROUND(COALESCE(r.rinnovabili_gwh, 0), 6) AS rinnovabili_gwh,
-    ROUND(COALESCE(r.rinnovabili_gwh, 0) / NULLIF(t.totale_provincia_gwh_netta, 0) * 100, 2) AS quota_rinnovabili_pct,
+    anno,
+    regione,
+    provincia,
+    ROUND(totale_provincia_gwh_netta, 6) AS totale_provincia_gwh_netta,
+    ROUND(rinnovabili_gwh, 6) AS rinnovabili_gwh,
+    ROUND(frazione_rinnovabili * 100, 2) AS quota_rinnovabili_pct,
     RANK() OVER (
-        PARTITION BY t.anno
-        ORDER BY COALESCE(r.rinnovabili_gwh, 0) / NULLIF(t.totale_provincia_gwh_netta, 0) DESC
+        PARTITION BY anno
+        ORDER BY frazione_rinnovabili DESC
     ) AS ranking_rinnovabili,
     CASE
-        WHEN COALESCE(r.rinnovabili_gwh, 0) / NULLIF(t.totale_provincia_gwh_netta, 0) * 100 > 50 THEN 'leader'
-        WHEN COALESCE(r.rinnovabili_gwh, 0) / NULLIF(t.totale_provincia_gwh_netta, 0) * 100 > 30 THEN 'good'
-        WHEN COALESCE(r.rinnovabili_gwh, 0) / NULLIF(t.totale_provincia_gwh_netta, 0) * 100 > 15 THEN 'developing'
+        WHEN frazione_rinnovabili IS NULL THEN NULL
+        WHEN frazione_rinnovabili * 100 > 50 THEN 'leader'
+        WHEN frazione_rinnovabili * 100 > 30 THEN 'good'
+        WHEN frazione_rinnovabili * 100 > 15 THEN 'developing'
         ELSE 'lagging'
     END AS classificazione
-FROM totali_provincia t
-LEFT JOIN rinnovabili_provincia r USING (anno, regione, provincia)
-ORDER BY t.anno, t.regione, t.provincia
+FROM per_provincia
+ORDER BY anno, regione, provincia

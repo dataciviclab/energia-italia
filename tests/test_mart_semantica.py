@@ -119,6 +119,9 @@ def test_capacity_province_fonti_nette_separa_trento_e_bolzano() -> None:
         "(2024,'Netta','Trentino-Alto Adige','Bolzano/Bozen','Fotovoltaico',100,1),"
         "(2024,'Netta','Trentino-Alto Adige','Bolzano/Bozen','Idrico',300,1),"
         "(2024,'Netta','Trentino-Alto Adige','Trento','Fotovoltaico',500,1),"
+        "(2024,'Netta','Lombardia','Milano','Idrico',600,1),"
+        "(2024,'Netta','Lombardia','Milano','Eolico',300,1),"
+        "(2024,'Netta','Lombardia','Milano','Fotovoltaico',200,1),"
         "(2024,'Lorda','Trentino-Alto Adige','Trento','Fotovoltaico',999,1)",
     )
     by_key = {(row["provincia"], row["fonti"]): row for row in rows}
@@ -126,11 +129,17 @@ def test_capacity_province_fonti_nette_separa_trento_e_bolzano() -> None:
         ("Bolzano/Bozen", "Fotovoltaico"),
         ("Bolzano/Bozen", "Idrico"),
         ("Trento", "Fotovoltaico"),
+        ("Milano", "Idrico"),
+        ("Milano", "Eolico"),
+        ("Milano", "Fotovoltaico"),
     }
+    assert "quota_fonte_pct" not in by_key[("Bolzano/Bozen", "Fotovoltaico")]
     assert by_key[("Bolzano/Bozen", "Fotovoltaico")]["potenza_totale_mw"] == pytest.approx(100.0)
     assert by_key[("Bolzano/Bozen", "Fotovoltaico")]["quota_provincia_pct"] == pytest.approx(25.0)
     assert by_key[("Bolzano/Bozen", "Idrico")]["quota_provincia_pct"] == pytest.approx(75.0)
     assert by_key[("Trento", "Fotovoltaico")]["quota_provincia_pct"] == pytest.approx(100.0)
+    ranking = {row["provincia"]: row["ranking_capacity"] for row in rows}
+    assert ranking == {"Milano": 1, "Trento": 2, "Bolzano/Bozen": 3}
 
 
 FONTE_COLUMNS = ["anno", "tipo_produzione", "regione", "provincia", "fonte", "produzione_gwh", "occorrenza"]
@@ -201,6 +210,22 @@ def test_elettricita_mix_province_separa_trento_e_bolzano() -> None:
     assert by_prov["Trento"]["totale_provincia_gwh_netta"] == pytest.approx(200.0)
     assert by_prov["Trento"]["rinnovabili_gwh"] == pytest.approx(100.0)
     assert by_prov["Trento"]["quota_rinnovabili_pct"] == pytest.approx(50.0)
+
+
+@pytest.mark.contract
+def test_elettricita_mix_province_totale_zero_classificazione_null() -> None:
+    rows = run_mart(
+        FONTE / "mart_mix_province.sql",
+        FONTE_COLUMNS,
+        "(2024,'Netta','Liguria','Genova','Fotovoltaico',0,1),"
+        "(2024,'Netta','Liguria','Genova','Termoelettrico',0,1),"
+        "(2024,'Netta','Lombardia','Milano','Idrico',100,1)",
+    )
+    by_prov = {row["provincia"]: row for row in rows}
+    assert by_prov["Genova"]["totale_provincia_gwh_netta"] == pytest.approx(0.0)
+    assert by_prov["Genova"]["quota_rinnovabili_pct"] is None
+    assert by_prov["Genova"]["classificazione"] is None
+    assert by_prov["Milano"]["classificazione"] == "leader"
 
 
 SETTORE = REPO_ROOT / "datasets" / "terna-elettricita-per-settore" / "sql"

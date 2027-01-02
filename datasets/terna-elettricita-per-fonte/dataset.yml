@@ -78,8 +78,8 @@ mart:
       mart_mix_province:
         required_columns: [anno, regione, provincia, totale_provincia_gwh_netta, rinnovabili_gwh, quota_rinnovabili_pct, classificazione]
         primary_key: [anno, regione, provincia]
-        not_null: [anno, regione, provincia, quota_rinnovabili_pct]
-        min_rows: 50
+        not_null: [anno, regione, provincia]
+        min_rows: 100
 
 validation:
   fail_on_error: true
