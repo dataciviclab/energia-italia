@@ -111,6 +111,28 @@ def test_capacity_mart_regioni_fonti_nette_quote_regionali_e_flag() -> None:
     assert row_2009_idrico["anomalia_fonte_motivo"] is None
 
 
+@pytest.mark.contract
+def test_capacity_province_fonti_nette_separa_trento_e_bolzano() -> None:
+    rows = run_mart(
+        CAPACITA / "mart_province_fonti_nette.sql",
+        CAP_COLUMNS,
+        "(2024,'Netta','Trentino-Alto Adige','Bolzano/Bozen','Fotovoltaico',100,1),"
+        "(2024,'Netta','Trentino-Alto Adige','Bolzano/Bozen','Idrico',300,1),"
+        "(2024,'Netta','Trentino-Alto Adige','Trento','Fotovoltaico',500,1),"
+        "(2024,'Lorda','Trentino-Alto Adige','Trento','Fotovoltaico',999,1)",
+    )
+    by_key = {(row["provincia"], row["fonti"]): row for row in rows}
+    assert set(by_key) == {
+        ("Bolzano/Bozen", "Fotovoltaico"),
+        ("Bolzano/Bozen", "Idrico"),
+        ("Trento", "Fotovoltaico"),
+    }
+    assert by_key[("Bolzano/Bozen", "Fotovoltaico")]["potenza_totale_mw"] == pytest.approx(100.0)
+    assert by_key[("Bolzano/Bozen", "Fotovoltaico")]["quota_provincia_pct"] == pytest.approx(25.0)
+    assert by_key[("Bolzano/Bozen", "Idrico")]["quota_provincia_pct"] == pytest.approx(75.0)
+    assert by_key[("Trento", "Fotovoltaico")]["quota_provincia_pct"] == pytest.approx(100.0)
+
+
 FONTE_COLUMNS = ["anno", "tipo_produzione", "regione", "provincia", "fonte", "produzione_gwh", "occorrenza"]
 FONTE_VALUES = (
     "(2024,'Netta','Liguria','Genova','Termoelettrico',200,1),"
@@ -158,6 +180,27 @@ def test_elettricita_serie_regione_fonte_quote_regionali() -> None:
     assert liguria["Termoelettrico"]["produzione_gwh_netta"] == pytest.approx(200.0)
     assert liguria["Fotovoltaico"]["quota_regionale_pct"] == pytest.approx(37.5)
     assert sum(row["quota_regionale_pct"] for row in rows if row["anno"] == 2024 and row["regione"] == "Liguria") == pytest.approx(100.0)
+
+
+@pytest.mark.contract
+def test_elettricita_mix_province_separa_trento_e_bolzano() -> None:
+    rows = run_mart(
+        FONTE / "mart_mix_province.sql",
+        FONTE_COLUMNS,
+        "(2024,'Netta','Trentino-Alto Adige','Bolzano/Bozen','Idrico',40,1),"
+        "(2024,'Netta','Trentino-Alto Adige','Bolzano/Bozen','Termoelettrico',60,1),"
+        "(2024,'Netta','Trentino-Alto Adige','Trento','Idrico',100,1),"
+        "(2024,'Netta','Trentino-Alto Adige','Trento','Termoelettrico',100,1),"
+        "(2024,'Lorda','Trentino-Alto Adige','Trento','Idrico',999,1)",
+    )
+    by_prov = {row["provincia"]: row for row in rows}
+    assert set(by_prov) == {"Bolzano/Bozen", "Trento"}
+    assert by_prov["Bolzano/Bozen"]["totale_provincia_gwh_netta"] == pytest.approx(100.0)
+    assert by_prov["Bolzano/Bozen"]["rinnovabili_gwh"] == pytest.approx(40.0)
+    assert by_prov["Bolzano/Bozen"]["quota_rinnovabili_pct"] == pytest.approx(40.0)
+    assert by_prov["Trento"]["totale_provincia_gwh_netta"] == pytest.approx(200.0)
+    assert by_prov["Trento"]["rinnovabili_gwh"] == pytest.approx(100.0)
+    assert by_prov["Trento"]["quota_rinnovabili_pct"] == pytest.approx(50.0)
 
 
 IRENA_COSTI = REPO_ROOT / "datasets" / "irena-costi-tecnologia" / "sql"
