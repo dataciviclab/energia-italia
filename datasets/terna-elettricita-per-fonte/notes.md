@@ -47,6 +47,13 @@ Geotermoelettrico, Idrico, Termoelettrico + `Accumulo Stand Alone` dal 2023.
   `quota_nazionale_pct`, `ranking_fonte`.
 - `mart_serie_regione_fonte` — **nuovo** (dettaglio/mix regionale): 1.892 righe,
   `produzione_gwh_netta`, `quota_regionale_pct` sul totale netto regionale.
+- `mart_mix_province` — **nuovo** (mappa provinciale): 2.675 righe
+  (25 anni; 103-110 province per anno), `[anno, regione, provincia]` con
+  `totale_provincia_gwh_netta`, `rinnovabili_gwh`, `quota_rinnovabili_pct`,
+  `ranking_rinnovabili`, `classificazione` (stesse soglie di `mart_mix_regioni`).
+  Province alla granularità della fonte: `Bolzano/Bozen` (con slash) e `Trento`
+  sono separate. Regole: `not_null` su `anno, regione, provincia,
+  quota_rinnovabili_pct`; `primary_key [anno, regione, provincia]`.
 - Riconciliazioni: per tutti gli anni `mart_serie_italia` = `mart_mix_regioni` =
   somma clean Netta; quote per anno e per regione sommano 100%.
 - Dati 2017: nessuna anomalia nei dati correnti (Eolico 17.565,3 GWh su 93

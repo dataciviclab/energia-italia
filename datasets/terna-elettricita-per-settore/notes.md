@@ -37,6 +37,13 @@ e `Valle D'Aosta` 2021-2024 ora unificate in `Valle d'Aosta`; `ForlÃ¬-Cesena`
   settori), chiave `[anno, regione, settore]`, `consumo_gwh` (somma province).
   **Nota naming**: il nome storico contiene `provincia` ma il grano è regionale;
   il dettaglio provinciale resta nel clean. Totale 2000-2024: 7.371.496,8 GWh,
-  uguale al clean per tutti gli anni.
+  uguale al clean per tutti gli anni. Resta invariato (regionale): per le mappe
+  provinciali usare `mart_consumi_province_settore`.
+- `mart_consumi_province_settore` — **nuovo** (mappa provinciale): 10.698
+  righe, stesso grano del clean `[anno, regione, provincia, settore]`,
+  `consumo_gwh`; 111 province distinte nel periodo. Province alla granularità
+  della fonte: `Bolzano/Bozen` (con slash) e `Trento` sono separate. Regole:
+  `not_null` su tutte le colonne del mart; `primary_key [anno, regione,
+  provincia, settore]`; `min_rows` 50.
 - Regole: `not_null` su tutte le colonne del mart; `required_columns` invariate.
   Test: `tests/test_clean_settore.py`, `tests/test_mart_semantica.py`.

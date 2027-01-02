@@ -54,6 +54,15 @@ ignora se NULL.
   anni), `potenza_totale_mw`, `quota_nazionale_pct`, `ranking_capacity`,
   `anomalia_fonte` / `anomalia_fonte_motivo` (TRUE per tutte le regioni nel 2009);
   2024: Lombardia 11.047 MW (14,96%), Puglia 7.181 MW (9,72%).
+- `mart_province_fonti_nette` — **nuovo** (mappa provinciale): 12.272 righe,
+  grano `[anno, regione, provincia, fonti]` come `mart_regioni_fonti_nette`, con
+  `potenza_totale_mw`, `record_count`, `quota_fonte_pct` / `quota_provincia_pct`
+  (stesso valore, denominatore provinciale), `ranking_capacity` (rank
+  provinciale per anno) e `anomalia_fonte` / `anomalia_fonte_motivo` (stessa
+  regola 2009 FV). Province alla granularità della fonte: `Bolzano/Bozen` (con
+  slash) e `Trento` sono separate. Regole: `not_null` su `anno, regione,
+  provincia, fonti, anomalia_fonte`; `primary_key [anno, regione, provincia,
+  fonti]`; `min_rows` 50.
 - Riconciliazioni: per tutti gli anni `mart_serie_italia` = somma clean Netta;
   quote per anno sommano 100%. L'anomalia 2009 Fotovoltaico Netta resta fedele
   alla fonte (88,1 MW su 107 righe, vedi sopra) ed è marcata dai flag

@@ -203,6 +203,33 @@ def test_elettricita_mix_province_separa_trento_e_bolzano() -> None:
     assert by_prov["Trento"]["quota_rinnovabili_pct"] == pytest.approx(50.0)
 
 
+SETTORE = REPO_ROOT / "datasets" / "terna-elettricita-per-settore" / "sql"
+SETTORE_COLUMNS = ["anno", "regione", "provincia", "settore", "consumo_gwh"]
+
+
+@pytest.mark.contract
+def test_settore_consumi_province_settore_separa_trento_e_bolzano() -> None:
+    rows = run_mart(
+        SETTORE / "mart_consumi_province_settore.sql",
+        SETTORE_COLUMNS,
+        "(2024,'Trentino-Alto Adige','Bolzano/Bozen','Domestico',12.5),"
+        "(2024,'Trentino-Alto Adige','Bolzano/Bozen','Industria',20.0),"
+        "(2024,'Trentino-Alto Adige','Trento','Domestico',30.0),"
+        "(2024,'Trentino-Alto Adige',NULL,'Domestico',999.0),"
+        "(2023,'Trentino-Alto Adige','Trento','Industria',5.0)",
+    )
+    by_key = {(row["anno"], row["provincia"], row["settore"]): row for row in rows}
+    assert set(by_key) == {
+        (2024, "Bolzano/Bozen", "Domestico"),
+        (2024, "Bolzano/Bozen", "Industria"),
+        (2024, "Trento", "Domestico"),
+        (2023, "Trento", "Industria"),
+    }
+    assert by_key[(2024, "Bolzano/Bozen", "Domestico")]["consumo_gwh"] == pytest.approx(12.5)
+    assert by_key[(2024, "Bolzano/Bozen", "Industria")]["consumo_gwh"] == pytest.approx(20.0)
+    assert by_key[(2024, "Trento", "Domestico")]["consumo_gwh"] == pytest.approx(30.0)
+
+
 IRENA_COSTI = REPO_ROOT / "datasets" / "irena-costi-tecnologia" / "sql"
 IRENA_LCOE = REPO_ROOT / "datasets" / "irena-lcoe" / "sql"
 STORAGE = REPO_ROOT / "datasets" / "terna-storage-accumuli" / "sql"

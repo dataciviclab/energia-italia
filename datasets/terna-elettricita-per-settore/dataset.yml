@@ -39,8 +39,11 @@ mart:
   tables:
     - name: "mart_consumi_settore_provincia"
       sql: "sql/mart.sql"
+    - name: "mart_consumi_province_settore"
+      sql: "sql/mart_consumi_province_settore.sql"
   required_tables:
     - "mart_consumi_settore_provincia"
+    - "mart_consumi_province_settore"
   validate:
     table_rules:
       mart_consumi_settore_provincia:
@@ -48,6 +51,11 @@ mart:
         primary_key: [anno, regione, settore]
         not_null: [anno, regione, settore, consumo_gwh]
         min_rows: 15
+      mart_consumi_province_settore:
+        required_columns: [anno, regione, provincia, settore, consumo_gwh]
+        primary_key: [anno, regione, provincia, settore]
+        not_null: [anno, regione, provincia, settore, consumo_gwh]
+        min_rows: 50
 
 validation:
   fail_on_error: true
