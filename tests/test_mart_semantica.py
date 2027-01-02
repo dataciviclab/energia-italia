@@ -111,6 +111,37 @@ def test_capacity_mart_regioni_fonti_nette_quote_regionali_e_flag() -> None:
     assert row_2009_idrico["anomalia_fonte_motivo"] is None
 
 
+@pytest.mark.contract
+def test_capacity_province_fonti_nette_separa_trento_e_bolzano() -> None:
+    rows = run_mart(
+        CAPACITA / "mart_province_fonti_nette.sql",
+        CAP_COLUMNS,
+        "(2024,'Netta','Trentino-Alto Adige','Bolzano/Bozen','Fotovoltaico',100,1),"
+        "(2024,'Netta','Trentino-Alto Adige','Bolzano/Bozen','Idrico',300,1),"
+        "(2024,'Netta','Trentino-Alto Adige','Trento','Fotovoltaico',500,1),"
+        "(2024,'Netta','Lombardia','Milano','Idrico',600,1),"
+        "(2024,'Netta','Lombardia','Milano','Eolico',300,1),"
+        "(2024,'Netta','Lombardia','Milano','Fotovoltaico',200,1),"
+        "(2024,'Lorda','Trentino-Alto Adige','Trento','Fotovoltaico',999,1)",
+    )
+    by_key = {(row["provincia"], row["fonti"]): row for row in rows}
+    assert set(by_key) == {
+        ("Bolzano/Bozen", "Fotovoltaico"),
+        ("Bolzano/Bozen", "Idrico"),
+        ("Trento", "Fotovoltaico"),
+        ("Milano", "Idrico"),
+        ("Milano", "Eolico"),
+        ("Milano", "Fotovoltaico"),
+    }
+    assert "quota_fonte_pct" not in by_key[("Bolzano/Bozen", "Fotovoltaico")]
+    assert by_key[("Bolzano/Bozen", "Fotovoltaico")]["potenza_totale_mw"] == pytest.approx(100.0)
+    assert by_key[("Bolzano/Bozen", "Fotovoltaico")]["quota_provincia_pct"] == pytest.approx(25.0)
+    assert by_key[("Bolzano/Bozen", "Idrico")]["quota_provincia_pct"] == pytest.approx(75.0)
+    assert by_key[("Trento", "Fotovoltaico")]["quota_provincia_pct"] == pytest.approx(100.0)
+    ranking = {row["provincia"]: row["ranking_capacity"] for row in rows}
+    assert ranking == {"Milano": 1, "Trento": 2, "Bolzano/Bozen": 3}
+
+
 FONTE_COLUMNS = ["anno", "tipo_produzione", "regione", "provincia", "fonte", "produzione_gwh", "occorrenza"]
 FONTE_VALUES = (
     "(2024,'Netta','Liguria','Genova','Termoelettrico',200,1),"
@@ -158,6 +189,70 @@ def test_elettricita_serie_regione_fonte_quote_regionali() -> None:
     assert liguria["Termoelettrico"]["produzione_gwh_netta"] == pytest.approx(200.0)
     assert liguria["Fotovoltaico"]["quota_regionale_pct"] == pytest.approx(37.5)
     assert sum(row["quota_regionale_pct"] for row in rows if row["anno"] == 2024 and row["regione"] == "Liguria") == pytest.approx(100.0)
+
+
+@pytest.mark.contract
+def test_elettricita_mix_province_separa_trento_e_bolzano() -> None:
+    rows = run_mart(
+        FONTE / "mart_mix_province.sql",
+        FONTE_COLUMNS,
+        "(2024,'Netta','Trentino-Alto Adige','Bolzano/Bozen','Idrico',40,1),"
+        "(2024,'Netta','Trentino-Alto Adige','Bolzano/Bozen','Termoelettrico',60,1),"
+        "(2024,'Netta','Trentino-Alto Adige','Trento','Idrico',100,1),"
+        "(2024,'Netta','Trentino-Alto Adige','Trento','Termoelettrico',100,1),"
+        "(2024,'Lorda','Trentino-Alto Adige','Trento','Idrico',999,1)",
+    )
+    by_prov = {row["provincia"]: row for row in rows}
+    assert set(by_prov) == {"Bolzano/Bozen", "Trento"}
+    assert by_prov["Bolzano/Bozen"]["totale_provincia_gwh_netta"] == pytest.approx(100.0)
+    assert by_prov["Bolzano/Bozen"]["rinnovabili_gwh"] == pytest.approx(40.0)
+    assert by_prov["Bolzano/Bozen"]["quota_rinnovabili_pct"] == pytest.approx(40.0)
+    assert by_prov["Trento"]["totale_provincia_gwh_netta"] == pytest.approx(200.0)
+    assert by_prov["Trento"]["rinnovabili_gwh"] == pytest.approx(100.0)
+    assert by_prov["Trento"]["quota_rinnovabili_pct"] == pytest.approx(50.0)
+
+
+@pytest.mark.contract
+def test_elettricita_mix_province_totale_zero_classificazione_null() -> None:
+    rows = run_mart(
+        FONTE / "mart_mix_province.sql",
+        FONTE_COLUMNS,
+        "(2024,'Netta','Liguria','Genova','Fotovoltaico',0,1),"
+        "(2024,'Netta','Liguria','Genova','Termoelettrico',0,1),"
+        "(2024,'Netta','Lombardia','Milano','Idrico',100,1)",
+    )
+    by_prov = {row["provincia"]: row for row in rows}
+    assert by_prov["Genova"]["totale_provincia_gwh_netta"] == pytest.approx(0.0)
+    assert by_prov["Genova"]["quota_rinnovabili_pct"] is None
+    assert by_prov["Genova"]["classificazione"] is None
+    assert by_prov["Milano"]["classificazione"] == "leader"
+
+
+SETTORE = REPO_ROOT / "datasets" / "terna-elettricita-per-settore" / "sql"
+SETTORE_COLUMNS = ["anno", "regione", "provincia", "settore", "consumo_gwh"]
+
+
+@pytest.mark.contract
+def test_settore_consumi_province_settore_separa_trento_e_bolzano() -> None:
+    rows = run_mart(
+        SETTORE / "mart_consumi_province_settore.sql",
+        SETTORE_COLUMNS,
+        "(2024,'Trentino-Alto Adige','Bolzano/Bozen','Domestico',12.5),"
+        "(2024,'Trentino-Alto Adige','Bolzano/Bozen','Industria',20.0),"
+        "(2024,'Trentino-Alto Adige','Trento','Domestico',30.0),"
+        "(2024,'Trentino-Alto Adige',NULL,'Domestico',999.0),"
+        "(2023,'Trentino-Alto Adige','Trento','Industria',5.0)",
+    )
+    by_key = {(row["anno"], row["provincia"], row["settore"]): row for row in rows}
+    assert set(by_key) == {
+        (2024, "Bolzano/Bozen", "Domestico"),
+        (2024, "Bolzano/Bozen", "Industria"),
+        (2024, "Trento", "Domestico"),
+        (2023, "Trento", "Industria"),
+    }
+    assert by_key[(2024, "Bolzano/Bozen", "Domestico")]["consumo_gwh"] == pytest.approx(12.5)
+    assert by_key[(2024, "Bolzano/Bozen", "Industria")]["consumo_gwh"] == pytest.approx(20.0)
+    assert by_key[(2024, "Trento", "Domestico")]["consumo_gwh"] == pytest.approx(30.0)
 
 
 IRENA_COSTI = REPO_ROOT / "datasets" / "irena-costi-tecnologia" / "sql"

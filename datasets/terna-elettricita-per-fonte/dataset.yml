@@ -45,11 +45,14 @@ mart:
       sql: "sql/mart_composizione_fonte.sql"
     - name: "mart_serie_regione_fonte"
       sql: "sql/mart_serie_regione_fonte.sql"
+    - name: "mart_mix_province"
+      sql: "sql/mart_mix_province.sql"
   required_tables:
     - "mart_mix_regioni"
     - "mart_serie_italia"
     - "mart_composizione_fonte"
     - "mart_serie_regione_fonte"
+    - "mart_mix_province"
   validate:
     table_rules:
       mart_mix_regioni:
@@ -72,6 +75,11 @@ mart:
         primary_key: [anno, regione, fonte]
         not_null: [anno, regione, fonte, quota_regionale_pct]
         min_rows: 50
+      mart_mix_province:
+        required_columns: [anno, regione, provincia, totale_provincia_gwh_netta, rinnovabili_gwh, quota_rinnovabili_pct, classificazione]
+        primary_key: [anno, regione, provincia]
+        not_null: [anno, regione, provincia]
+        min_rows: 100
 
 validation:
   fail_on_error: true
